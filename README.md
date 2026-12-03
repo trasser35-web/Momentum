@@ -2,7 +2,19 @@
 
 Momentum is an anti-procrastination app that helps people see where their time goes and stay on task. It tracks planned events and focus sessions, gently nudges you back when you drift into distracting apps, and turns your day into simple reports, growth trends and goals.
 
-> **Status:** design and prototyping. The app is currently defined by wireframes (mobile V4 and desktop V1) and a clickable mobile prototype. No production code lives in this repository yet.
+> **Status:** design and prototyping. The app is currently defined by wireframes (mobile V4 and desktop V1) and a clickable mobile prototype, which lives in [`prototype/`](prototype/). No production code lives in this repository yet.
+
+## Try the prototype
+
+The clickable mobile prototype is a single self-contained web page. Clone or download the repo and open [`prototype/index.html`](prototype/index.html) in any modern browser. There's nothing to install or build.
+
+![Momentum prototype, Progress screen](prototype/preview.png)
+
+- The phone works like the real app: switch tabs, add, edit and delete events, start a focus session, and change goals. Changes last until you reload the page.
+- The side panel lets you jump to any screen and try scenarios: drifting to another app during focus, seeing the app as a brand-new user, and resetting the sample data.
+- Sample data is set on Sunday, Nov 22, 2026.
+- The page loads the Inter font from Google Fonts and falls back to a system font when offline.
+- Every change since the prototype was built from Wireframe V4 is listed in [`prototype/CHANGELOG.md`](prototype/CHANGELOG.md).
 
 ## The problem
 
@@ -72,13 +84,13 @@ flowchart LR
 | Wireframe V3 | First full mobile flow |
 | Wireframe V4 | Most complete mobile flow (18 screens) |
 | Desktop V1 | Sidebar navigation in place of tabs; forms open in side drawers; combines several mobile screens per page |
-| Prototype V4 | Clickable, stateful mobile prototype built from Wireframe V4, iterated with a numbered change log |
+| Prototype V4 | Clickable, stateful mobile prototype built from Wireframe V4, iterated with a numbered [change log](prototype/CHANGELOG.md). See [`prototype/`](prototype/) |
 
 ## Roadmap
 
 - [x] Client brief and personas
 - [x] Mobile wireframes (V3, V4) and desktop wireframe (V1)
-- [x] Clickable mobile prototype
+- [x] Clickable mobile prototype ([`prototype/`](prototype/))
 - [ ] Choose a tech stack and set up the app project
 - [ ] Build the mobile app
 - [ ] Build the desktop app
