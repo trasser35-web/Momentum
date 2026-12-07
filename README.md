@@ -46,7 +46,7 @@ Small distractions add up. Important tasks slip, and that causes stress for stud
 
 ## Features
 
-The mobile app has four tabs: **Events**, **Focus**, **Progress** and **Time Management**.
+The mobile app has four tabs: **Progress** (the home screen), **Events**, **Focus** and **Time**. See the [screen map](#screen-map) for every screen.
 
 ### Events (plan and log)
 - Calendar hub for planning events, with custom categories (name, color, productive or not).
@@ -69,27 +69,129 @@ While focusing, Momentum shows the apps and websites used in real time. If you d
 - Progress against your goals, plus an **App & website usage** view that labels each app or site as Productive, Entertainment or Social media and tracks time against limits.
 - Set Goals: daily focus targets, weekly completion percentage, streak targets, limits and reminders.
 
-## Screen flow
+## Screen map
+
+This is the current map of the clickable prototypes (mobile Prototype V4 through change 41, and Desktop Prototype V1). Every screen listed here can also be opened directly from each prototype's demo panel.
+
+### Mobile
+
+The app opens on **Progress**. The bottom tab bar has four tabs in this order: **Progress**, **Events**, **Focus** and **Time**. The avatar at the top right opens the account switcher from any tab.
 
 ```mermaid
 flowchart LR
-    Events -->|"+ add"| AddEvent[Add Event]
-    Events -->|"tap event"| EditEvent[Edit Event]
-    Events --> EventLog[Event Log]
-    EventLog --> FocusSession[Focus Session]
-    EventLog --> EditEvent
-    Events -->|"Start focus"| FocusStart[Focus: Start]
-    FocusStart --> FocusRunning[Focus: Running]
+    subgraph AUTH["Signed out"]
+        LogIn[Log in]
+        SignUp[Create account]
+        Forgot[Reset password]
+        LogIn --> SignUp
+        LogIn --> Forgot
+    end
+
+    subgraph PROGRESS["Progress tab (home)"]
+        Progress["Progress<br/>pup, consistency, pattern spotted"]
+        ProgressEmpty["Progress: first day"]
+        ReportsDay[Reports: Day]
+        ReportsWeek[Reports: Week]
+        Growth
+    end
+
+    subgraph EVENTS["Events tab"]
+        Events["Events<br/>calendar + day list"]
+        EventDetails["Event details<br/>view only"]
+        AddEvent[Add Event]
+        EditEvent[Edit Event]
+        Delete{"Delete event<br/>this one or all future"}
+        Category["New / Edit Category<br/>+ More categories pop-up"]
+        EventLog[Event Log]
+        FocusSession["Focus Session<br/>edit a past session"]
+    end
+
+    subgraph FOCUS["Focus tab"]
+        FocusStart[Focus: Start]
+        FocusRunning[Focus session running]
+        EventFocus["Event focus<br/>started on its own"]
+        Notification[/Reminder notification/]
+        Nudge["Distraction reminder<br/>sad pup"]
+    end
+
+    subgraph TIME["Time tab"]
+        Time[Time Management]
+        TimeEmpty["Time: new user"]
+        SetGoals[Set Goals]
+        Usage[App & Website Usage]
+    end
+
+    subgraph ACCOUNT["Avatar, top right"]
+        Switcher["Switch account pop-up<br/>4 personas + Guest"]
+        Account[Account & settings]
+        EditProfile[Edit Profile]
+    end
+
+    LogIn -->|"log in"| Progress
+    SignUp -->|"new account"| ProgressEmpty
+
+    Progress -->|"Reports"| ReportsDay
+    ReportsDay <-->|"Day / Week"| ReportsWeek
+    Progress -->|"Growth"| Growth
+    Progress -->|"upcoming event"| EventDetails
+    ReportsDay -->|"tap event"| EventDetails
+    ProgressEmpty -->|"Add your first event"| AddEvent
+    ProgressEmpty -->|"Set your goals"| SetGoals
+    ProgressEmpty -->|"Start your first focus session"| FocusStart
+
+    Events -->|"tap event"| EventDetails
+    Events -->|"Add Event"| AddEvent
+    Events -->|"Event log"| EventLog
+    EventDetails -->|"Edit event"| EditEvent
+    EditEvent -->|"Delete event"| Delete
+    AddEvent -->|"+ / More / tap selected custom"| Category
+    EditEvent --> Category
+    EventLog -->|"event pencil"| EditEvent
+    EventLog -->|"focus session"| FocusSession
+
+    FocusStart -->|"Start focus session"| FocusRunning
+    FocusStart -->|"Next event card"| EventDetails
     FocusRunning -->|"End & save"| EventLog
-    FocusRunning -.->|"drift off task"| Reminder[Reminder notification]
-    Reminder --> Nudge[Distraction reminder]
-    Nudge -->|"back to focus"| FocusRunning
-    Progress --> ReportsDay[Reports: Day]
-    ReportsDay <--> ReportsWeek[Reports: Week]
-    Progress --> Growth
-    TimeManagement[Time Management] --> SetGoals[Set Goals]
-    TimeManagement --> Usage[App & Website Usage]
+    EventFocus -.->|"event ends"| FocusStart
+    FocusRunning -.->|"drift off task"| Notification
+    EventFocus -.->|"drift off task"| Notification
+    Notification --> Nudge
+    Nudge -->|"Refocus"| FocusRunning
+
+    Time -->|"tap a goal / Set goals"| SetGoals
+    Time -->|"See all"| Usage
+    TimeEmpty -->|"Set your goals"| SetGoals
+
+    Switcher -->|"Account & settings"| Account
+    Account --> EditProfile
+    Account -->|"Label apps and websites"| Usage
+    Account -->|"Log out"| LogIn
 ```
+
+| Tab | Screens |
+| --- | --- |
+| **Progress** (home) | Progress, Progress: first day (new or guest account), Reports: Day, Reports: Week, Growth |
+| **Events** | Events (calendar and day list), Event details, Add Event, Edit Event, Delete confirmation, New / Edit Category and the More categories pop-up, Event Log, Focus Session (edit a past session) |
+| **Focus** | Focus: Start, Focus session running, Event focus (starts on its own when an event with focus begins), Reminder notification, Distraction reminder |
+| **Time** | Time Management, Time: new user, Set Goals, App & Website Usage |
+| **Avatar** (top right) | Switch account pop-up (Sally, Jordan, Maya, Chris and Guest), Account & settings, Edit Profile |
+| **Signed out** | Log in, Create account, Reset password |
+
+Pop-ups that open on top of a screen: start and end time wheels, the date and week calendars, Custom repeat, the "make this event repeat?" and "this event only / all future events" confirmations, More categories, and the Log out and Delete account confirmations.
+
+### Desktop
+
+A sidebar replaces the bottom tabs, and forms open in side drawers instead of new screens.
+
+| Sidebar item | What it holds |
+| --- | --- |
+| **Progress** | Progress and Growth on one page; first-day version for new users |
+| **Events** | Month and week calendar. Event details, Add / Edit Event, Custom repeat, Delete and New category open as drawers or pop-ups |
+| **Event Log** | Table of events and focus sessions; Focus session details opens in a drawer |
+| **Focus** | Focus: Start, Focus session running, Event focus (auto), desktop notification and Distraction reminder |
+| **Reports** | Week and Day views |
+| **Time & Goals** | Time Management and Set Goals on one page, plus App & website usage; new-user version |
+| **Avatar** | Switch account, Account & settings, Edit profile; Log in, Sign up and Forgot password when signed out |
 
 ## Design versions
 
