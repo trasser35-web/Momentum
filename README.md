@@ -19,6 +19,7 @@ Open [`prototype/index.html`](prototype/index.html).
 - Sample data is set on Sunday, Nov 22, 2026.
 - The page loads the Inter font from Google Fonts and falls back to a system font when offline.
 - Every change since the prototype was built from Wireframe V4 is listed in [`prototype/CHANGELOG.md`](prototype/CHANGELOG.md).
+- Before, after and side-by-side screenshots for each change are in [`prototype/changes/`](prototype/changes/), one numbered folder per change.
 
 ### Desktop app
 

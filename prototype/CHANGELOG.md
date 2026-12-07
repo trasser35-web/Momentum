@@ -1,14 +1,14 @@
 # Momentum Prototype V4: change log
 
-Prototype: [index.html](index.html) in this folder. The before/after screenshots mentioned below are kept outside this repository.
+Prototype: [index.html](index.html) in this folder. Before/after screenshots for each change are in [`changes/`](changes/).
 Built from: Momentum Wireframe V4 (18 screens). All times are Nov 30, 2026, Central Time.
 
-From change 20 on, each change gets a numbered folder here with `before-*.png` and `after-*.png`
+From change 20 on, each change gets a numbered folder in [`changes/`](changes/) with `before-*.png` and `after-*.png`
 screenshots of every screen it touched. Changes 01–19 happened before screenshot logging started,
 so they have no step-by-step screenshots. For those, the before pictures are Wireframe V4 itself:
-- `00-wireframe-v4-before/`: the 18 V4 wireframe screens, rendered at phone size.
-- `00-baseline/`: every prototype screen after change 19 (the after pictures).
-- `00-compare/`: all 19 screens side by side (Wireframe V4 left, prototype now right), numbered in app order,
+- [`00-wireframe-v4-before/`](changes/00-wireframe-v4-before/): the 18 V4 wireframe screens, rendered at phone size.
+- [`00-baseline/`](changes/00-baseline/): every prototype screen after change 19 (the after pictures).
+- [`00-compare/`](changes/00-compare/): all 19 screens side by side (Wireframe V4 left, prototype now right), numbered in app order,
   with full-length prototype screens, plus `Wireframe-V4-vs-Prototype.pdf` with every comparison in one file.
   Time Management for new users is new in the prototype, so its left side says so.
 
@@ -94,10 +94,10 @@ so they have no step-by-step screenshots. For those, the before pictures are Wir
 ## Screenshot log
 
 ### 00 · Wireframe V4 vs. prototype after change 19 · 8:58 PM
-Before: `00-wireframe-v4-before/` (18 screens). After: `00-baseline/` (19 screens). Side by side: `00-compare/`.
+Before: [`00-wireframe-v4-before/`](changes/00-wireframe-v4-before/) (18 screens). After: [`00-baseline/`](changes/00-baseline/) (19 screens). Side by side: [`00-compare/`](changes/00-compare/).
 
 ### 20 · 9:35 PM · Turning a one-off event into a repeating one
-Folder: `20-make-event-repeat/`
+Folder: [`20-make-event-repeat/`](changes/20-make-event-repeat/)
 - Before: picking Daily, Weekly or Custom on a one-off event and saving silently added the repeats,
   with only a short message afterwards, so it was easy to miss that it worked.
 - Edit Event now says what will happen before you save: "Saving adds 14 more events: next Sun, Nov 29, through Feb 2027."
@@ -108,7 +108,7 @@ Folder: `20-make-event-repeat/`
 Screenshots: before-1/after-1 (Edit Event with Weekly picked), before-2/after-2 (what Save does), after-3 (result), compare-1 and compare-2 side by side.
 
 ### 21 · Events vs. focus sessions, app & website usage
-Folder: `21-events-vs-focus-sessions/`
+Folder: [`21-events-vs-focus-sessions/`](changes/21-events-vs-focus-sessions/)
 - Two kinds of entries now, clearly marked everywhere:
   - **Event** (light blue calendar pill, solid color bar): planned in advance on the calendar. When it starts, focus mode starts
     on its own and ends with the event, logging the apps and websites you use. Events can repeat.
@@ -130,7 +130,7 @@ Screenshots (taken with the clock set to 5:00 PM on Nov 22): before/after 1 Even
 compare-1 … compare-6 side by side.
 
 ### 22 · 10:15 PM · Focus screens match events vs. focus sessions
-Folder: `22-focus-screens/`
+Folder: [`22-focus-screens/`](changes/22-focus-screens/)
 - Focus tab: the "Up next" card no longer pre-fills the form or shows "Selected". It's now a "Next event" card with the Event pill
   and "Focus mode starts on its own at 3:00 PM"; tapping it opens the event.
 - A Focus session note explains these are for unplanned work, are saved when you stop or the timer runs out, and don't repeat
@@ -144,20 +144,20 @@ Folder: `22-focus-screens/`
 Screenshots (clock set to 2:50 PM on Nov 22; before-2 is reused for compare-3 because the old app had no separate event focus).
 
 ### 23 · 10:25 PM · Focus session note behind an info icon
-Folder: `23-focus-info-icon/`
+Folder: [`23-focus-info-icon/`](changes/23-focus-info-icon/)
 - The Focus session explanation on the Focus tab is now hidden by default. A "Start a focus session" label has an (i) icon next to it.
 - Tapping the icon opens the same note (Focus session pill, explanation, "add an event" link) just below; tapping it again closes it.
   The icon gets a light blue circle while the note is open.
 Screenshots: before-1, after-1 (closed), after-2 (open), compare-1 and compare-2.
 
 ### 24 · 10:28 PM · Info icon centered on its label
-Folder: `24-center-info-icon/`
+Folder: [`24-center-info-icon/`](changes/24-center-info-icon/)
 - The (i) icon next to "Start a focus session" now lines up with the middle of the capital letters instead of sitting a little low,
   and sits closer to the label (smaller 30px tap circle, slightly smaller icon).
 Screenshots: before/after 1 (closed), 2 (open), 3 (2x close-up), compare-1 to compare-3.
 
 ### 25 · 10:45 PM · Buttons and icons centered with what's around them
-Folder: `25-center-icons-buttons/`
+Folder: [`25-center-icons-buttons/`](changes/25-center-icons-buttons/)
 Measured every screen and pop-up for icons, pills and button labels that sat off-center from the text next to them, then fixed:
 - Event and Focus session pills sat about 3–4px higher than the words beside them (Event Log legend, every Event Log row,
   Focus tab next-event card). They now line up on the same center.
@@ -176,13 +176,13 @@ not a problem in the app. Fixed for these shots.
 Screenshots: before/after 1–8 and compare-1 to compare-8.
 
 ### 26 · Dec 6, 8:05 PM · Progress is the home screen
-Folder: `26-progress-as-home/`
+Folder: [`26-progress-as-home/`](changes/26-progress-as-home/)
 - The prototype now opens on Progress instead of Events, and "Reset sample data" returns to Progress.
 - Progress moved to the first spot in the bottom tab bar (Progress, Events, Focus, Time) and to the top of the jump menu.
 Screenshots: before-1 (opened on Events), after-1 (opens on Progress), compare-1.
 
 ### 27 · Dec 6, 8:30 PM · Log in and account settings (top-right avatar)
-Folder: `27-login-and-settings/`
+Folder: [`27-login-and-settings/`](changes/27-login-and-settings/)
 None of the wireframes (V3, V4, Desktop V1) had log in or settings screens, so these are new designs in the app's existing style.
 - Top-right avatar: shows your initials in brand blue when you're logged in, and the grey silhouette when you're logged out.
   Tapping it opens Account (logged in) or Log in (logged out). Before, it only showed "Profile isn't part of the V4 wireframe yet."
@@ -204,7 +204,7 @@ None of the wireframes (V3, V4, Desktop V1) had log in or settings screens, so t
 Screenshots: before-1/2 and after-1 to after-8; compare-1 and compare-2 side by side, compare-3 to compare-6 for the new screens.
 
 ### 28 · Dec 6, 8:45 PM · Switch between persona accounts and a guest account
-Folder: `28-persona-switcher/`
+Folder: [`28-persona-switcher/`](changes/28-persona-switcher/)
 Built from `Personas.pdf` in the Context folder.
 - Tapping the top-right avatar now opens a **Switch account** pop-up. It lists the four personas (avatar, name,
   persona type, job and city, age, and their quote) and a **Guest** account under "Try it fresh". The current account has a check mark.
@@ -231,7 +231,7 @@ Screenshots: before-1 to before-3; after-* for each persona's home, Events and T
 compare-1 to compare-4.
 
 ### 29 · Dec 6, 8:35 PM · Pup changes with consistency
-Folder: `29-pup-mood/`
+Folder: [`29-pup-mood/`](changes/29-pup-mood/)
 - The pup on Progress (and on Growth) now follows "Consistency this week":
   - 50% and up: happy pup, "3-day streak! Keep it going." (as before)
   - Below 50%: sad pup, "Consistency dipped below 50%. Let's get back on track."
@@ -241,7 +241,7 @@ Folder: `29-pup-mood/`
 Screenshots: before/after 1 (Sally 72%), 2 (Jordan 48%), after-3 (8%), after-4 (Growth at 8%), compare-1 to compare-3.
 
 ### 30 · Dec 6, 8:45 PM · More button and most-recent-first categories
-Folder: `30-more-categories/`
+Folder: [`30-more-categories/`](changes/30-more-categories/)
 - Category pickers (Add/Edit Event, Focus Session, Focus tab, Focus running) show at most 4 categories. When an account has
   more than 4, a **More** button with a count appears before the + button.
 - More opens a "More categories" pop-up listing the rest (most recent first) and a New category button. Picking one selects it
@@ -254,13 +254,13 @@ Screenshots: before-1 (6 categories, all shown), after-1 (top 4 + More 2), after
 saving an event with Entertainment: it's now first), compare-1 and compare-2.
 
 ### 31 · Dec 6, 8:42 PM · More categories pop-up capped at half the screen
-Folder: `31-more-categories-half-screen/`
+Folder: [`31-more-categories-half-screen/`](changes/31-more-categories-half-screen/)
 - The More categories pop-up is now at most half the phone screen tall (422 of 844 px). Before, it grew to about 57% with 10 extra categories.
 - Once the list hits that limit, only the list scrolls. The title, Done and the New category button stay in place, with a thin line above New category.
 Screenshots: before-1 and after-1 with 10 categories in More, after-2 scrolled to the end, compare-1.
 
 ### 32 · Dec 6, 9:00 PM · Events list limit, edit/delete custom categories, category icons, no Entertainment
-Folder: `32-events-list-category-edit-icons/`
+Folder: [`32-events-list-category-edit-icons/`](changes/32-events-list-category-edit-icons/)
 - **Events screen:** the selected day's list is now at most half the screen tall (422 px). Past that, the list scrolls inside
   its card. The heading also shows the count, e.g. "Today · Sun, Nov 22 · 9 events".
 - **Edit or delete custom categories:** tapping a category you created when it's already selected opens **Edit Category**
@@ -277,7 +277,7 @@ Screenshots: before/after 1 (chips), 2 (tapping a selected custom category; afte
 3 (Events with 9 events today), 4 (Reports week); compare-1 to compare-4.
 
 ### 33 · Dec 6, 9:15 PM · Event details screen (view only, Edit button at the bottom)
-Folder: `33-event-detail-screen/`
+Folder: [`33-event-detail-screen/`](changes/33-event-detail-screen/)
 - Tapping an event now opens a new read-only **Event** screen instead of the editor. This applies to the Events day list,
   Upcoming Events on Progress, the Next event card on Focus, and events in Reports.
 - It shows the category (with its icon or color) and a status (Planned, Happening now or Done), the event name, date, time
@@ -291,7 +291,7 @@ Screenshots: before/after 1 (tap an event on Events), 2 (tap an upcoming event o
 editor), after-4 (full Event screen), event-log-unchanged; compare-1 to compare-3.
 
 ### 34 · Dec 6, 9:06 PM · Description moved to the top of event screens
-Folder: `34-description-at-top/`
+Folder: [`34-description-at-top/`](changes/34-description-at-top/)
 - **Event details:** the Description card now sits right under the event name card, above date, time and repeat.
   (Still hidden when the event has no description.)
 - **Edit Event and Add Event:** the Description box now comes right after Event name, before Category. Before, it was at the
@@ -300,7 +300,7 @@ Folder: `34-description-at-top/`
 Screenshots: before/after for event, edit-event and add-event (full length); compare-1 to compare-3.
 
 ### 35 · Dec 6, 9:12 PM · Focus block moved up under the description
-Folder: `35-focus-block-under-description/`
+Folder: [`35-focus-block-under-description/`](changes/35-focus-block-under-description/)
 - **Event details and Edit Event:** "During this event's focus block" (apps and websites used) now comes right after the
   description, above date, time, repeat and the focus settings. If an event has no description, it sits right under the
   name instead. It still only shows for past events with auto focus on.
@@ -308,7 +308,7 @@ Folder: `35-focus-block-under-description/`
 Screenshots: before/after for event and edit-event (full length), after-add-event-unchanged; compare-1 and compare-2.
 
 ### 36 · Dec 6, 9:35 PM · Tracking outside focus sessions, settings cleanup, event reminders
-Folder: `36-settings-tracking-event-reminders/`
+Folder: [`36-settings-tracking-event-reminders/`](changes/36-settings-tracking-event-reminders/)
 - **Account › Apps & websites:** "Track apps and websites" is now two switches, **Track during focus sessions** and the new
   **Track outside focus sessions** (both on by default). They change what App & Website Usage and the Time screen count:
   in the prototype, Sally's day is 2h 25m with both on, 1h 45m during focus only, 40m outside only, 0m with both off. When
@@ -323,19 +323,19 @@ Folder: `36-settings-tracking-event-reminders/`
 Screenshots: before/after account, add-event, edit-event, event, usage; after-usage-focus-only; compare-1 to compare-5.
 
 ### 37 · Dec 6, 9:32 PM · Account section moved to the top of Account settings
-Folder: `37-account-section-top/`
+Folder: [`37-account-section-top/`](changes/37-account-section-top/)
 - The Account group (Edit profile, Change password, Export my data) now sits right under the profile card, above Focus,
   Notifications and Apps & websites. Before, it was the last group. Nothing else changed.
 Screenshots: before-account, after-account (full length), compare-1.
 
 ### 38 · Dec 6, 9:33 PM · Goals and limits removed from Account
-Folder: `38-remove-goals-from-account/`
+Folder: [`38-remove-goals-from-account/`](changes/38-remove-goals-from-account/)
 - Removed the "Goals and limits" row from Account › Apps & websites, since Set Goals is already on the Time Management tab.
 - The note under Apps & websites now says reminders and auto focus are set on each event and in Set Goals on the Time tab.
 Screenshots: before-account, after-account (full length), compare-1.
 
 ### 39 · Dec 6, 9:45 PM · Back button at the top left of long screens
-Folder: `39-top-back-button/`
+Folder: [`39-top-back-button/`](changes/39-top-back-button/)
 - A white **‹ Back** pill now sits at the top left of the header on screens that are long enough to hide the bottom Back
   button. It does the same thing as the bottom Back (or Cancel) button. It's white on the navy header with a shadow, so it
   stands out.
@@ -346,7 +346,7 @@ Folder: `39-top-back-button/`
 Screenshots: before/after for the 9 screens, after-event-log-tapped-back, after-event-details-no-top-back; compare-1 to compare-9.
 
 ### 40 · Dec 6, 9:48 PM · Patterns spotted on Progress
-Folder: `40-patterns-on-progress/`
+Folder: [`40-patterns-on-progress/`](changes/40-patterns-on-progress/)
 - The **Pattern spotted** tip (same one as on the weekly Report) now also shows on the Progress home screen, under
   Consistency this week and above Growth and Reports. It uses each account's own pattern (e.g. Sally: most focused 9–11 AM;
   Jordan: studies best 7–10 PM). The first-day screen for a new or guest account doesn't show it, since there's no data yet.
@@ -354,7 +354,7 @@ Folder: `40-patterns-on-progress/`
 Screenshots: before/after Progress for Sally and Jordan (full length); compare-1 and compare-2.
 
 ### 41 · Dec 6, 9:52 PM · Progress fits the screen again
-Folder: `41-progress-fits-screen/`
+Folder: [`41-progress-fits-screen/`](changes/41-progress-fits-screen/)
 - The pup card on Progress is shorter: the pup is 88 px instead of 110 px and the card has less padding. The bone pup
   (10% or less) is 114 px wide instead of 150 px.
 - Progress no longer scrolls on the 844 px phone for any account (Sally, Jordan, Maya, Chris) at any pup mood (happy, sad,
