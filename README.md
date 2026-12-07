@@ -2,11 +2,15 @@
 
 Momentum is an anti-procrastination app that helps people see where their time goes and stay on task. It tracks planned events and focus sessions, gently nudges you back when you drift into distracting apps, and turns your day into simple reports, growth trends and goals.
 
-> **Status:** design and prototyping. The app is currently defined by wireframes (mobile V4 and desktop V1) and a clickable mobile prototype, which lives in [`prototype/`](prototype/). No production code lives in this repository yet.
+> **Status:** design and prototyping. The app is currently defined by wireframes (mobile V4 and desktop V1) and two clickable prototypes: mobile in [`prototype/`](prototype/) and desktop in [`desktop-prototype/`](desktop-prototype/). No production code lives in this repository yet.
 
-## Try the prototype
+## Try the prototypes
 
-The clickable mobile prototype is a single self-contained web page. Clone or download the repo and open [`prototype/index.html`](prototype/index.html) in any modern browser. There's nothing to install or build.
+Each prototype is a single self-contained web page. Clone or download the repo and open the `index.html` file in any modern browser. There's nothing to install or build.
+
+### Mobile app
+
+Open [`prototype/index.html`](prototype/index.html).
 
 ![Momentum prototype, Progress screen](prototype/preview.png)
 
@@ -15,6 +19,16 @@ The clickable mobile prototype is a single self-contained web page. Clone or dow
 - Sample data is set on Sunday, Nov 22, 2026.
 - The page loads the Inter font from Google Fonts and falls back to a system font when offline.
 - Every change since the prototype was built from Wireframe V4 is listed in [`prototype/CHANGELOG.md`](prototype/CHANGELOG.md).
+
+### Desktop app
+
+Open [`desktop-prototype/index.html`](desktop-prototype/index.html).
+
+![Momentum desktop prototype, Progress page](desktop-prototype/preview.png)
+
+- Built from Wireframe (Desktop) V1, with the same behaviour and sample data as mobile Prototype V4.
+- A sidebar replaces the bottom tabs, forms open in side drawers, and Progress + Growth and Time + Goals share one page.
+- The **Demo controls** button at the top right opens the demo panel with scenarios and sample data controls.
 
 ## The problem
 
@@ -85,12 +99,14 @@ flowchart LR
 | Wireframe V4 | Most complete mobile flow (18 screens) |
 | Desktop V1 | Sidebar navigation in place of tabs; forms open in side drawers; combines several mobile screens per page |
 | Prototype V4 | Clickable, stateful mobile prototype built from Wireframe V4, iterated with a numbered [change log](prototype/CHANGELOG.md). See [`prototype/`](prototype/) |
+| Desktop Prototype V1 | Clickable desktop prototype built from Desktop V1 with Prototype V4's behaviour. See [`desktop-prototype/`](desktop-prototype/) |
 
 ## Roadmap
 
 - [x] Client brief and personas
 - [x] Mobile wireframes (V3, V4) and desktop wireframe (V1)
 - [x] Clickable mobile prototype ([`prototype/`](prototype/))
+- [x] Clickable desktop prototype ([`desktop-prototype/`](desktop-prototype/))
 - [ ] Choose a tech stack and set up the app project
 - [ ] Build the mobile app
 - [ ] Build the desktop app

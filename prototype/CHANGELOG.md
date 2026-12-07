@@ -174,3 +174,189 @@ picture's silhouette sits at the bottom of its circle.
 Note: the broken logo in the "before" shots of changes 22–24 was a screenshot setup issue (the logo file wasn't next to the copy),
 not a problem in the app. Fixed for these shots.
 Screenshots: before/after 1–8 and compare-1 to compare-8.
+
+### 26 · Dec 6, 8:05 PM · Progress is the home screen
+Folder: `26-progress-as-home/`
+- The prototype now opens on Progress instead of Events, and "Reset sample data" returns to Progress.
+- Progress moved to the first spot in the bottom tab bar (Progress, Events, Focus, Time) and to the top of the jump menu.
+Screenshots: before-1 (opened on Events), after-1 (opens on Progress), compare-1.
+
+### 27 · Dec 6, 8:30 PM · Log in and account settings (top-right avatar)
+Folder: `27-login-and-settings/`
+None of the wireframes (V3, V4, Desktop V1) had log in or settings screens, so these are new designs in the app's existing style.
+- Top-right avatar: shows your initials in brand blue when you're logged in, and the grey silhouette when you're logged out.
+  Tapping it opens Account (logged in) or Log in (logged out). Before, it only showed "Profile isn't part of the V4 wireframe yet."
+- **Account** screen: profile card (initials, name, email, Edit), then settings in groups:
+  - Focus: Start focus with events (turning this off stops events from starting focus on their own), Distraction reminders
+    (same setting as Set Goals), Default focus session length 25 / 50 / 90 min (the Focus tab now starts on this length).
+  - Notifications: Event reminders (10 min before), Daily summary (8 PM), Weekly report (Sunday).
+  - Apps & websites: Track apps and websites, Label apps and websites (opens App & Website Usage), Goals and limits (opens Set Goals).
+  - Account: Edit profile, Change password (sends a reset link), Export my data.
+  - Log out and Delete account, each with a confirm pop-up; Back at the bottom.
+- **Edit Profile**: big initials avatar that updates as you type, Name, Email, Save changes, Back. Checks for an empty name or bad email.
+- **Log in**: Momentum logo and pup, Email, Password with Show/Hide, Forgot password?, Log in, "or", Continue with Apple / Google,
+  and "New to Momentum? Create an account". Missing or invalid fields turn red with a message. Enter submits.
+- **Create account**: Name, Email, Password (at least 8 characters). A new account starts empty, so you land on the first-day
+  Progress screen that asks you to set goals.
+- **Reset password**: Email, Send reset link, then a "Check your email" confirmation with Send again / Back to log in.
+- Logging out keeps your data and pre-fills your email on Log in. Deleting the account clears everything (Reset sample data brings it back).
+- Jump menu: Log in, Sign up, Forgot password, Account & settings, Edit profile.
+Screenshots: before-1/2 and after-1 to after-8; compare-1 and compare-2 side by side, compare-3 to compare-6 for the new screens.
+
+### 28 · Dec 6, 8:45 PM · Switch between persona accounts and a guest account
+Folder: `28-persona-switcher/`
+Built from `Personas.pdf` in the Context folder.
+- Tapping the top-right avatar now opens a **Switch account** pop-up. It lists the four personas (avatar, name,
+  persona type, job and city, age, and their quote) and a **Guest** account under "Try it fresh". The current account has a check mark.
+  "Account & settings" at the bottom opens the Account screen.
+- Each persona has their own sample data, and the app opens as Sally:
+  - **Sally** (The Professional, finance): Team meeting, Q4 forecast deck, Leadership review; Work/Fitness/Entertainment/Personal;
+    Gmail, Slack, Zoom, Excel; 3-day streak, 72% consistency.
+  - **Jordan** (The Student): Study group, History essay draft and due date, bookstore shifts; Part-time job/School/Gaming/Personal;
+    Canvas, Google Docs, Discord, Valorant, Twitch; Gaming over its limit; 1-day streak, 48%.
+  - **Maya** (The Remote Worker, designer): Client check-in, Northwind brand concepts and presentation, Yoga; Client work/Creative/
+    Entertainment/Personal; Figma, Pinterest, Zoom; 6-day streak, 84%.
+  - **Chris** (The Parent, team lead): Team standup, Plan next sprint, Kids' soccer practice, Parent-teacher conference;
+    Work/Family/Entertainment/Fitness; Outlook, Teams, Jira; 2-day streak, 60%.
+  Streak, consistency, weekly completion, productivity streak days, Reports week chart and tip, and Growth chart now come from the
+  account instead of being fixed numbers.
+- **Guest** starts as a brand-new user with no data (first-day Progress and Time screens) and resets each time you choose it.
+  Its Account screen says nothing is saved and offers Create an account / Switch account.
+- Changes you make as a persona stay with that persona when you switch away and back (for this visit). Reset sample data resets
+  only the current account.
+- Logging in with a persona's email (e.g. jordan@example.com) opens that persona. The Log in screen has "Use a persona or guest
+  account". Account has a Switch account button and shows the persona type under the email.
+- The placeholder user "Sam Taylor" is gone. The side panel has "Switch account (personas or guest)…" and "Use a guest account".
+Screenshots: before-1 to before-3; after-* for each persona's home, Events and Time, the guest screens, the switcher and Account;
+compare-1 to compare-4.
+
+### 29 · Dec 6, 8:35 PM · Pup changes with consistency
+Folder: `29-pup-mood/`
+- The pup on Progress (and on Growth) now follows "Consistency this week":
+  - 50% and up: happy pup, "3-day streak! Keep it going." (as before)
+  - Below 50%: sad pup, "Consistency dipped below 50%. Let's get back on track."
+  - 10% or less: bone (skeleton) pup lying down, "Your pup needs you. Consistency is at 8%. Plan one small event today to bring it back."
+- The bone pup image comes from the Momentum Wireframe V2 PDF in the Context folder (saved as pup-bone.png in the prototype).
+- Jordan (48%) now shows the sad pup. To try any value, the side panel has a "Consistency this week" slider for the current account.
+Screenshots: before/after 1 (Sally 72%), 2 (Jordan 48%), after-3 (8%), after-4 (Growth at 8%), compare-1 to compare-3.
+
+### 30 · Dec 6, 8:45 PM · More button and most-recent-first categories
+Folder: `30-more-categories/`
+- Category pickers (Add/Edit Event, Focus Session, Focus tab, Focus running) show at most 4 categories. When an account has
+  more than 4, a **More** button with a count appears before the + button.
+- More opens a "More categories" pop-up listing the rest (most recent first) and a New category button. Picking one selects it
+  and moves it to the front.
+- The most recently used category is always first, pushing the rest down. A category counts as used when you save an event or
+  focus session with it, start a focus session with it, switch to it during focus, create it, or pick it from More.
+- If the selected category isn't in the top 4, it is shown in front so you can always see what's selected.
+- Each account keeps its own order.
+Screenshots: before-1 (6 categories, all shown), after-1 (top 4 + More 2), after-2 (More pop-up), after-3 (Focus tab after
+saving an event with Entertainment: it's now first), compare-1 and compare-2.
+
+### 31 · Dec 6, 8:42 PM · More categories pop-up capped at half the screen
+Folder: `31-more-categories-half-screen/`
+- The More categories pop-up is now at most half the phone screen tall (422 of 844 px). Before, it grew to about 57% with 10 extra categories.
+- Once the list hits that limit, only the list scrolls. The title, Done and the New category button stay in place, with a thin line above New category.
+Screenshots: before-1 and after-1 with 10 categories in More, after-2 scrolled to the end, compare-1.
+
+### 32 · Dec 6, 9:00 PM · Events list limit, edit/delete custom categories, category icons, no Entertainment
+Folder: `32-events-list-category-edit-icons/`
+- **Events screen:** the selected day's list is now at most half the screen tall (422 px). Past that, the list scrolls inside
+  its card. The heading also shows the count, e.g. "Today · Sun, Nov 22 · 9 events".
+- **Edit or delete custom categories:** tapping a category you created when it's already selected opens **Edit Category**
+  (the selected chip shows a small pencil). You can rename it, change its color or productive setting, see how many events and
+  focus sessions use it, Save changes, or Delete category. Delete asks first; anything using it moves to Personal (or the first
+  remaining category). The built-in categories can't be edited this way.
+- **Icons:** Work (briefcase), Fitness (dumbbell) and Personal (person) show an icon in their category color on category chips and
+  in the More pop-up, and a white icon when selected. Places with little space (calendar dots and legend, event row bars,
+  report charts) keep the color.
+- **Entertainment category removed** for Sally, Maya, Chris and Guest. Their weekly report time that was Entertainment is now
+  counted under Personal. Jordan keeps Gaming. The app-usage label "Entertainment" (Productive / Entertainment / Social media)
+  is a separate thing and stays.
+Screenshots: before/after 1 (chips), 2 (tapping a selected custom category; after-2b delete confirm, after-2c after delete),
+3 (Events with 9 events today), 4 (Reports week); compare-1 to compare-4.
+
+### 33 · Dec 6, 9:15 PM · Event details screen (view only, Edit button at the bottom)
+Folder: `33-event-detail-screen/`
+- Tapping an event now opens a new read-only **Event** screen instead of the editor. This applies to the Events day list,
+  Upcoming Events on Progress, the Next event card on Focus, and events in Reports.
+- It shows the category (with its icon or color) and a status (Planned, Happening now or Done), the event name, date, time
+  and length, how it repeats, whether auto focus mode and distraction reminders are on, the description, and the apps used
+  during the focus block once the event has happened.
+- **Edit event** is pinned to the bottom of the screen, with Back under it. Saving changes returns to the Event screen with the
+  updates. Deleting from there returns to where you started.
+- The **Event Log** pencil still goes straight to Edit Event for quick changes.
+- Added "Event details" to the side rail jump list.
+Screenshots: before/after 1 (tap an event on Events), 2 (tap an upcoming event on Progress), after-3 (Edit event opens the
+editor), after-4 (full Event screen), event-log-unchanged; compare-1 to compare-3.
+
+### 34 · Dec 6, 9:06 PM · Description moved to the top of event screens
+Folder: `34-description-at-top/`
+- **Event details:** the Description card now sits right under the event name card, above date, time and repeat.
+  (Still hidden when the event has no description.)
+- **Edit Event and Add Event:** the Description box now comes right after Event name, before Category. Before, it was at the
+  bottom, under the focus settings and app usage.
+- Focus session screens have no description, so they are unchanged.
+Screenshots: before/after for event, edit-event and add-event (full length); compare-1 to compare-3.
+
+### 35 · Dec 6, 9:12 PM · Focus block moved up under the description
+Folder: `35-focus-block-under-description/`
+- **Event details and Edit Event:** "During this event's focus block" (apps and websites used) now comes right after the
+  description, above date, time, repeat and the focus settings. If an event has no description, it sits right under the
+  name instead. It still only shows for past events with auto focus on.
+- Add Event is unchanged (new events have no focus block yet).
+Screenshots: before/after for event and edit-event (full length), after-add-event-unchanged; compare-1 and compare-2.
+
+### 36 · Dec 6, 9:35 PM · Tracking outside focus sessions, settings cleanup, event reminders
+Folder: `36-settings-tracking-event-reminders/`
+- **Account › Apps & websites:** "Track apps and websites" is now two switches, **Track during focus sessions** and the new
+  **Track outside focus sessions** (both on by default). They change what App & Website Usage and the Time screen count:
+  in the prototype, Sally's day is 2h 25m with both on, 1h 45m during focus only, 40m outside only, 0m with both off. When
+  only one is on, the usage screen says so with a link back to settings.
+- **Removed from Account (already set elsewhere):** Start focus with events (set per event), Distraction reminders (per
+  event, on Focus start, and in Goals and limits), and Event reminders (now per event). A short note under Apps & websites
+  says where those live now. Default focus length, Daily summary and Weekly report stay.
+- **Event reminders:** Add Event and Edit Event have a new **Remind me before** row with 1 day, 1 hour and 10 min. Any
+  combination (or none) can be picked; 10 min is on by default, matching the old global setting. The Event details screen
+  shows them as a Reminders row (e.g. "1 day, 1 hour and 10 min before" or "No reminders"). Saving to all future events in a
+  series carries the reminders too.
+Screenshots: before/after account, add-event, edit-event, event, usage; after-usage-focus-only; compare-1 to compare-5.
+
+### 37 · Dec 6, 9:32 PM · Account section moved to the top of Account settings
+Folder: `37-account-section-top/`
+- The Account group (Edit profile, Change password, Export my data) now sits right under the profile card, above Focus,
+  Notifications and Apps & websites. Before, it was the last group. Nothing else changed.
+Screenshots: before-account, after-account (full length), compare-1.
+
+### 38 · Dec 6, 9:33 PM · Goals and limits removed from Account
+Folder: `38-remove-goals-from-account/`
+- Removed the "Goals and limits" row from Account › Apps & websites, since Set Goals is already on the Time Management tab.
+- The note under Apps & websites now says reminders and auto focus are set on each event and in Set Goals on the Time tab.
+Screenshots: before-account, after-account (full length), compare-1.
+
+### 39 · Dec 6, 9:45 PM · Back button at the top left of long screens
+Folder: `39-top-back-button/`
+- A white **‹ Back** pill now sits at the top left of the header on screens that are long enough to hide the bottom Back
+  button. It does the same thing as the bottom Back (or Cancel) button. It's white on the navy header with a shadow, so it
+  stands out.
+- It shows only when needed: the screen has to scroll and its bottom Back button can't be seen without scrolling. Today
+  that's Add Event, Edit Event, Event Log, Focus Session, Reports (day and week), App & Website Usage, Set Goals and Account.
+  Short screens (Edit Profile, New category, Growth, Delete) and Event details (Back is pinned to the bottom) don't get it.
+- Tab home screens (Progress, Events, Focus, Time) have no Back, so they're unchanged.
+Screenshots: before/after for the 9 screens, after-event-log-tapped-back, after-event-details-no-top-back; compare-1 to compare-9.
+
+### 40 · Dec 6, 9:48 PM · Patterns spotted on Progress
+Folder: `40-patterns-on-progress/`
+- The **Pattern spotted** tip (same one as on the weekly Report) now also shows on the Progress home screen, under
+  Consistency this week and above Growth and Reports. It uses each account's own pattern (e.g. Sally: most focused 9–11 AM;
+  Jordan: studies best 7–10 PM). The first-day screen for a new or guest account doesn't show it, since there's no data yet.
+- Progress now scrolls by about 12 px on the 844 px phone.
+Screenshots: before/after Progress for Sally and Jordan (full length); compare-1 and compare-2.
+
+### 41 · Dec 6, 9:52 PM · Progress fits the screen again
+Folder: `41-progress-fits-screen/`
+- The pup card on Progress is shorter: the pup is 88 px instead of 110 px and the card has less padding. The bone pup
+  (10% or less) is 114 px wide instead of 150 px.
+- Progress no longer scrolls on the 844 px phone for any account (Sally, Jordan, Maya, Chris) at any pup mood (happy, sad,
+  bone). The tightest case, Chris with the bone pup, leaves 3 px to spare.
+Screenshots: before/after Progress for Sally, Chris, and Sally at 5% (bone pup); compare-1 to compare-3.

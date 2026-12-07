@@ -68,6 +68,25 @@ textarea.inp{height:76px;padding:10px 14px;resize:none}
 .btn.danger{background:#fff;color:#C62828;border-color:#C62828}
 .btn.dangerFill{background:#C62828;border-color:#C62828;color:#fff}
 .pair{display:flex;gap:10px}
+.hdBk{display:flex;align-items:center;gap:2px;height:40px;padding:0 14px 0 8px;border-radius:20px;border:0;background:#fff;color:#0A1A3D;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hdBk[hidden],.hdBkSp[hidden]{display:none}.hdBk svg{width:22px;height:22px}.hdBk:focus-visible{outline:3px solid #7FA8FF;outline-offset:2px}
+
+.remchip[aria-pressed=true]{background:#0A1A3D;border-color:#0A1A3D;color:#fff}.remchip svg{width:16px;height:16px}
+.remchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.remchip{justify-content:center;padding:0 8px}
+.remhint{color:#4F5A6D;font-size:13px}
+.setnote{margin:-4px 4px 0;font-size:13px;color:#4F5A6D;line-height:1.4}
+
+.evdHead{gap:8px}.evdTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.evdCat{pointer-events:none}.evdName{margin:0;font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.evdSt{font-size:12px;font-weight:800;border-radius:8px;padding:3px 9px}.evdSt.up{background:#E3ECFF;color:#0A3DB8}.evdSt.now{background:#FFF3C4;color:#7A5B00}.evdSt.done{background:#DDF3E4;color:#1B6B3A}
+.evdRow{display:flex;align-items:center;gap:12px}.evdRow+.evdRow{border-top:1px solid #EEF1F5;padding-top:10px}
+.evdIc{width:36px;height:36px;border-radius:10px;background:#EEF3FF;color:#1A66FF;display:flex;align-items:center;justify-content:center;flex:none}
+.evdRow small{display:block;font-size:12px;color:#4F5A6D;font-weight:600}.evdRow b{font-size:15px}
+.evdSet{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;min-height:32px}.evdSet+.evdSet{border-top:1px solid #EEF1F5;padding-top:10px}
+.evdOn{font-size:13px;font-weight:800;color:#4F5A6D;background:#EEF1F5;border-radius:8px;padding:3px 10px}.evdOn.on{background:#1A66FF;color:#fff}
+.evdBtns{position:sticky;bottom:-20px;margin:0 -20px -20px;padding:12px 20px 20px;background:linear-gradient(rgba(243,245,249,0),#F3F5F9 18px);z-index:2}
+.evdDesc{margin:0;font-size:15px;line-height:1.45;white-space:pre-wrap}
+
 .tabs{flex:none;height:78px;background:#fff;border-top:1px solid #E1E5EC;display:flex;justify-content:space-around;align-items:center;padding:0 8px 6px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;border:0;background:transparent;cursor:pointer;padding:0}
 .tab span:first-child{width:48px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#4F5A6D}
@@ -116,6 +135,32 @@ textarea.inp{height:76px;padding:10px 14px;resize:none}
 .legendK{display:flex;flex-direction:column;gap:6px;line-height:1.3!important}.legendK>div{display:flex;align-items:center;gap:6px}.legendK .kind{flex:none}
 small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;column-gap:5px;row-gap:2px}
 .seg button{white-space:nowrap}.seg:has([data-a=rend]) button{flex:1 1 auto;padding:0 12px}
+.prof.ini{background:#1A66FF;color:#fff;font-weight:800;font-size:16px;letter-spacing:.5px;align-items:center}
+.authHd{align-items:center;text-align:center;padding:18px 20px 22px;gap:6px}.authHd .logo{align-self:flex-start}.authHd p{margin:0;color:#C9D3E6;font-size:15px}.authPup{width:96px;height:96px;margin-top:-4px}
+.pw{position:relative}.pw .inp{padding-right:72px}.pwbtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#1A66FF;font-weight:700;font-size:14px;cursor:pointer}
+.ferr{margin:4px 0 0;color:#C62828;font-size:13px;font-weight:600}.inp[aria-invalid=true]{border-color:#C62828;box-shadow:0 0 0 1px #C62828}
+.linkbtn.rt{align-self:flex-end;margin-top:-8px;min-height:32px;padding:0}
+.ordiv{display:flex;align-items:center;gap:10px;color:#8D97A8;font-size:13px;font-weight:600}.ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:#C5CCD8}
+.authAlt{margin:auto 0 0;text-align:center;font-size:14px;color:#4F5A6D}
+.acct{flex-direction:row;align-items:center;gap:12px}.acct>div{flex:1;min-width:0}.acct b{display:block;font-size:17px}.acct small{display:block;color:#4F5A6D;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.bigav{width:52px;height:52px;border-radius:50%;background:#1A66FF;color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;flex:none}.bigav.xl{width:88px;height:88px;font-size:32px}.avwrap{display:flex;justify-content:center}
+.btn.sm{width:auto;height:38px;font-size:15px;padding:0 16px}
+.setgrp{gap:0}.setgrp .lbl{margin-bottom:4px}.setrow{padding:10px 0;border-top:1px solid #E1E5EC}.setgrp .lbl+.setrow{border-top:0}
+.setrow.col{display:flex;flex-direction:column;gap:8px}.setrow.col b{font-size:15px}
+.setrow.nav{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer;color:#0F1B33;font:inherit}.setrow.nav span{flex:1}.setrow.nav b{display:block;font-size:15px}.setrow.nav small{display:block;font-size:13px;color:#4F5A6D}.setrow.nav svg{color:#8D97A8;flex:none}
+.swsheet{max-height:92%;overflow-y:auto;padding-bottom:18px}.swh{margin:10px 4px 6px}.swlist{display:flex;flex-direction:column;gap:6px}
+.swrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border:1.5px solid #E1E5EC;border-radius:14px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:#0F1B33}
+.swrow[aria-pressed=true]{border-color:#1A66FF;background:#F2F6FF}.swrow .bigav{width:44px;height:44px;font-size:18px}
+.swt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.swt b{font-size:16px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.swt small{font-size:13px;color:#4F5A6D}.swt .q{font-style:italic;font-size:12px}
+.ptag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:#0A3DB8;background:#E3ECFF;border-radius:6px;padding:1px 6px}.acct .ptag{margin-top:4px;align-self:flex-start;display:inline-flex}
+.swchk{width:26px;height:26px;border-radius:50%;background:#1A66FF;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.bigav.guest{background:#9AA3B2;align-items:flex-end;overflow:hidden}.bigav.guest svg{width:70%;height:auto}
+.mood{object-fit:contain;flex:none}.mood.bone{width:114px;height:auto;margin:-8px -6px -8px 0}.mood.sm.bone{width:96px}
+.rail input[type=range]{width:100%}.rail .rng{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.chip.more{gap:6px;color:#1A66FF;border-color:#1A66FF}.chip.more .mc{min-width:20px;height:20px;border-radius:10px;background:#1A66FF;color:#fff;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.moreh{margin:0 4px 8px;color:#4F5A6D;font-size:13px}.moresheet{max-height:50%;display:flex;flex-direction:column}.moresheet .shHd,.moresheet .moreh,.moresheet .btns{flex:none}.morelist{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 6px}.moresheet .btns{padding-top:10px;margin-top:0!important;border-top:1px solid #E1E5EC}.morerow{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border:1.5px solid #E1E5EC;border-radius:14px;background:#fff;font:inherit;font-size:16px;font-weight:600;color:#0F1B33;cursor:pointer;text-align:left}.morerow span:nth-child(2){flex:1}.morerow[aria-pressed=true]{border-color:#1A66FF;background:#F2F6FF}.morerow .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.daycard{max-height:422px;flex:none}.daycard .lbl{flex:none}.dlist{display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px}
+.cicon{flex:none;display:block}.chip[aria-pressed=true] .cicon{stroke:#fff}.chip .pen{margin-left:2px;opacity:.85}.chip.editable{padding-right:12px}
 .tag{font-size:11px;font-weight:700;background:#1A66FF;color:#fff;border-radius:8px;padding:3px 8px}
 .pup{display:block;margin:0 auto}
 .stat{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -244,15 +289,17 @@ small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;colum
     <p>Tap through the phone like the real app. Everything you add, edit or delete stays for this visit. Sample data is set on Sun, Nov 22.</p>
     <h3>Try a scenario</h3>
     <button class="wide" data-demo="drift">Drift to another app during focus</button>
-    <button class="wide" data-demo="newuser">See it as a brand-new user</button>
+    <button class="wide" data-demo="switch">Switch account (personas or guest)…</button>
+    <button class="wide" data-demo="newuser">Use a guest account (brand-new user)</button>
     <button class="wide" data-demo="reset">Reset sample data</button>
+    <label class="rng">Consistency this week: <b id="consv">72%</b><input type="range" id="consr" min="0" max="100" step="1" value="72" aria-describedby="consh"><small id="consh">Under 50% shows the sad pup. 10% or less shows the bone pup.</small></label>
     <h3>Jump to a screen</h3>
     <div class="list" id="jump"></div>
   </aside>
 </div>
 <script>
 {
-const IMG={logo:'logo.png',pup:'pup.png',sad:'pup-sad.png'};
+const IMG={logo:'logo.png',pup:'pup.png',sad:'pup-sad.png',bone:'pup-bone.png'};
 const TODAY='2026-11-22';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic={
@@ -278,27 +325,84 @@ const COLORS=['#1A66FF','#6A4BE8','#E07A12','#1F8A5B','#00838F','#C2185B','#8D6E
 
 /* ---------- data ---------- */
 let uid=100;const nid=()=>'x'+(++uid);
-function sample(){return{
-  cats:[{id:'work',name:'Work',color:'#1A66FF',prod:true},{id:'school',name:'School',color:'#6A4BE8',prod:true},{id:'ent',name:'Entertainment',color:'#E07A12',prod:false},{id:'pers',name:'Personal',color:'#1F8A5B',prod:false}],
-  events:[
-    {id:'e1',name:'Study group',cat:'school',date:'2026-11-03',start:960,end:1050,repeat:'none',focus:true,remind:true,desc:''},
-    {id:'e2',name:'Quarterly review',cat:'work',date:'2026-11-03',start:600,end:660,repeat:'none',focus:false,remind:false,desc:''},
-    {id:'e3',name:'Dentist',cat:'pers',date:'2026-11-13',start:540,end:600,repeat:'none',focus:false,remind:false,desc:''},
-    {id:'e4',name:'Budget check-in',cat:'work',date:'2026-11-16',start:840,end:900,repeat:'none',focus:true,remind:false,desc:''},
-    {id:'lw',name:'Lunch & walk',cat:'pers',date:'2026-11-22',start:780,end:840,repeat:'none',focus:false,remind:false,desc:''},
-    {id:'da',name:'D&A presentation prep',cat:'school',date:'2026-11-22',start:900,end:990,repeat:'none',focus:true,remind:true,desc:'Slides for Data and Algorithms.'},
-    {id:'e5',name:'Data & Algorithms presentation due',cat:'school',date:'2026-11-25',start:1080,end:1110,repeat:'none',focus:false,remind:true,desc:'Final slides due at 6:00 PM.'}
-  ].concat(['2026-11-08','2026-11-15'].concat(genDates('weekly',null,'2026-11-22')).map((d,i)=>({id:d==='2026-11-22'?'tm':'tm_'+i,name:'Team meeting',cat:'work',date:d,start:600,end:660,repeat:'weekly',focus:true,remind:false,desc:'Weekly sync with the finance team.',series:'S1'}))),
-  logs:[
-    {id:'l1',date:TODAY,start:510,end:555,name:'Email & planning',cat:'work',kind:'focus',note:''}
-  ],
-  usage:[['Gmail',510,535],['Slack',535,555],['Zoom',600,655],['Instagram',655,660],['YouTube',660,700],['Google Slides',900,930],['YouTube',930,945],['Google Slides',945,990],['Netflix',1200,1225],['TikTok',1230,1245],['Reddit',1250,1262]].map(([app,start,end])=>({app,date:TODAY,start,end})),
-  apps:{'Gmail':{kind:'site',cls:'prod'},'Slack':{kind:'app',cls:'prod'},'Zoom':{kind:'app',cls:'prod'},'Google Slides':{kind:'site',cls:'prod'},'YouTube':{kind:'site',cls:'ent'},'Instagram':{kind:'app',cls:'social'},'TikTok':{kind:'app',cls:'social'},'Netflix':{kind:'site',cls:null},'Reddit':{kind:'site',cls:null}},
-  goals:{focus:240,completion:80,streak:5,ent:60,social:30,remind:true,after:10,checkin:true},
-  focus:null,goalsSet:true
+const PERS={
+ sally:{name:'Sally',email:'sally@example.com',tag:'The Professional',sub:'Finance professional · Chicago, IL',age:25,color:'#1A66FF',
+  quote:'I want to know where my workday goes so I can finish on time.',
+  cats:['Work','Fitness',null,'Personal'],prod:[1,0,0,0],
+  past:[['e1','Spin class','school','2026-11-03',1080,1140],['e2','Quarterly review','work','2026-11-03',600,660],['e3','Dentist','pers','2026-11-13',540,600],['e4','Budget check-in','work','2026-11-16',840,900,1]],
+  series:['Team meeting','work',600,660,'Weekly sync with the finance team.'],
+  lw:['Lunch & walk','pers',780,840],da:['Q4 forecast deck','work',900,990,'Slides for the Monday leadership review.'],
+  e5:['Leadership review','work','2026-11-25',1080,1110,'Present the Q4 forecast.'],
+  log:['Email & planning','work',510,555],
+  usage:[['Gmail',510,535],['Slack',535,555],['Zoom',600,655],['Instagram',655,660],['YouTube',660,700],['Excel',900,930],['YouTube',930,945],['Excel',945,990],['Netflix',1200,1225],['TikTok',1230,1245],['Reddit',1250,1262]],
+  apps:{'Gmail':['site','prod'],'Slack':['app','prod'],'Zoom':['app','prod'],'Excel':['app','prod'],'YouTube':['site','ent'],'Instagram':['app','social'],'TikTok':['app','social'],'Netflix':['site',null],'Reddit':['site',null]},
+  goals:{focus:240,completion:80,streak:5,ent:60,social:30},
+  stats:{streak:3,cons:72,days:5,done:8,of:12,hit:[4,5],best:5,grow:[41,45,50,48,58,63,66,72],pattern:'Your most focused hours are 9–11 AM. Meetings fill most of Tuesday and Thursday.',
+   week:{work:[3,3,2.5,3,2.5,0,0],school:[.5,0,.5,0,.5,1,0],ent:[1,.5,1,.5,1,2.5,2.5],pers:[.5,.5,1,.5,1,1.5,1]}}},
+ jordan:{name:'Jordan',email:'jordan@example.com',tag:'The Student',sub:'College student · Madison, WI',age:20,color:'#6A4BE8',
+  quote:'I want time for school and gaming without falling behind.',
+  cats:['Part-time job','School','Gaming','Personal'],prod:[1,1,0,0],
+  past:[['e1','Midterm review','school','2026-11-03',960,1050,1],['e2','Bookstore shift','work','2026-11-03',600,780],['e3','Haircut','pers','2026-11-13',540,570],['e4','Lab report','school','2026-11-16',840,960,1]],
+  series:['Study group','school',600,660,'Calculus study group in the library.'],
+  lw:['Lunch with friends','pers',780,840],da:['History essay draft','school',900,990,'First draft of the History 201 essay.'],
+  e5:['History essay due','school','2026-11-25',1080,1110,'Submit on Canvas by 6:00 PM.'],
+  log:['Calc problem set','school',540,590],
+  usage:[['Canvas',540,565],['Google Docs',565,590],['Discord',600,640],['Valorant',660,760],['Google Docs',900,960],['YouTube',960,975],['Google Docs',975,990],['Twitch',1200,1290],['Valorant',1290,1380],['Reddit',1385,1405]],
+  apps:{'Canvas':['site','prod'],'Google Docs':['site','prod'],'Discord':['app',null],'Valorant':['app','ent'],'YouTube':['site','ent'],'Twitch':['site',null],'Reddit':['site','social']},
+  goals:{focus:180,completion:75,streak:4,ent:90,social:45},
+  stats:{streak:1,cons:48,days:3,done:5,of:11,hit:[1,3],best:3,grow:[30,28,35,33,40,38,45,48],pattern:'You study best 7–10 PM. Gaming breaks run about 25 min longer than you plan.',
+   week:{work:[0,4,0,4,0,0,0],school:[2,1,2.5,1,1.5,.5,1.5],ent:[2,1.5,2,1.5,3,4,3.5],pers:[.5,.5,1,.5,1,1.5,1]}}},
+ maya:{name:'Maya',email:'maya@example.com',tag:'The Remote Worker',sub:'Remote designer · Austin, TX',age:32,color:'#1F8A5B',
+  quote:'I do my best work when I understand my natural rhythm.',
+  cats:['Client work','Creative',null,'Personal'],prod:[1,1,0,0],
+  past:[['e1','Portfolio review','school','2026-11-03',960,1050,1],['e2','Invoice day','work','2026-11-03',600,660],['e3','Doctor','pers','2026-11-13',540,600],['e4','Northwind kickoff','work','2026-11-16',840,900]],
+  series:['Client check-in','work',600,645,'Weekly check-in with Northwind.'],
+  lw:['Yoga','pers',780,840],da:['Northwind brand concepts','school',900,990,'Three logo directions for Northwind.'],
+  e5:['Northwind presentation','work','2026-11-25',660,720,'Share the brand concepts.'],
+  log:['Moodboard','school',510,570],
+  usage:[['Figma',510,555],['Pinterest',555,570],['Zoom',600,645],['Slack',645,660],['Instagram',660,680],['Figma',900,975],['Spotify',975,990],['Slack',1080,1110],['Netflix',1260,1320]],
+  apps:{'Figma':['app','prod'],'Zoom':['app','prod'],'Slack':['app','prod'],'Pinterest':['site',null],'Instagram':['app','social'],'Spotify':['app','ent'],'Netflix':['site','ent']},
+  goals:{focus:300,completion:85,streak:6,ent:60,social:30},
+  stats:{streak:6,cons:84,days:6,done:10,of:12,hit:[0,1,2,3,4,5],best:9,grow:[52,55,60,62,66,70,76,80],pattern:'Your most focused hours are 8–10 AM. Work ran past 6 PM on 3 days this week.',
+   week:{work:[2.5,3,2.5,3,2,0,0],school:[2,2,2.5,2,2,1,.5],ent:[.5,.5,1,.5,1,1.5,2],pers:[1,1,1,1,1,2,2]}}},
+ chris:{name:'Chris',email:'chris@example.com',tag:'The Parent',sub:'Team lead · Milwaukee, WI',age:41,color:'#E07A12',
+  quote:'I need a clearer picture of my day so work doesn\'t take over family time.',
+  cats:['Work','Family',null,'Fitness'],prod:[1,0,0,0],
+  past:[['e1','School play','school','2026-11-03',1080,1170],['e2','1:1s with the team','work','2026-11-03',600,720,1],['e3','Gym','pers','2026-11-13',360,420],['e4','Budget review','work','2026-11-16',840,900,1]],
+  series:['Team standup','work',600,630,'Weekly team standup.'],
+  lw:['Kids\' soccer practice','school',780,870],da:['Plan next sprint','work',900,990,'Prioritize the backlog for next sprint.'],
+  e5:['Parent-teacher conference','school','2026-11-25',1050,1080,'Room 12 with Ms. Lopez.'],
+  log:['Inbox zero','work',450,480],
+  usage:[['Outlook',450,480],['Teams',600,630],['Facebook',640,665],['Jira',900,960],['ESPN',960,975],['Jira',975,990],['YouTube',1230,1260]],
+  apps:{'Outlook':['app','prod'],'Teams':['app','prod'],'Jira':['site','prod'],'Facebook':['app','social'],'ESPN':['site',null],'YouTube':['site','ent']},
+  goals:{focus:180,completion:80,streak:5,ent:45,social:20},
+  stats:{streak:2,cons:60,days:4,done:6,of:10,hit:[0,2,4],best:4,grow:[44,47,45,50,52,55,57,60],pattern:'Your most focused hours are 7–9 AM. Low-priority tasks took about 3 hours this week.',
+   week:{work:[3.5,3,3.5,3,3,0,0],school:[1,1.5,1,1.5,1,3,3.5],ent:[.5,.5,.5,.5,1,1.5,1],pers:[.5,0,.5,0,.5,1,0]}}}
+};
+const GUEST_STATS={streak:0,cons:0,days:0,done:0,of:0,hit:[],best:0,grow:null,pattern:'Add events and focus sessions to see your patterns here.',week:{work:[0,0,0,0,0,0,0],school:[0,0,0,0,0,0,0],ent:[0,0,0,0,0,0,0],pers:[0,0,0,0,0,0,0]}};
+const CAT_IDS=['work','school','ent','pers'],CAT_COL=['#1A66FF','#6A4BE8','#E07A12','#1F8A5B'];
+const BASE_SET=()=>({autoFocus:true,focusLen:25,evRemind:true,daily:true,weekly:true,track:true,trackOut:true});
+function sample(pid='sally'){
+  if(pid==='guest')return{pid:'guest',cats:['Work','School',null,'Personal'].map((n,i)=>n&&({id:CAT_IDS[i],name:n,color:CAT_COL[i],prod:i<2})).filter(Boolean),events:[],logs:[],usage:[],apps:{},
+    goals:{focus:240,completion:80,streak:5,ent:60,social:30,remind:true,after:10,checkin:true},stats:mergeWeek({cats:['Work','School',null,'Personal'],stats:GUEST_STATS}),focus:null,goalsSet:false,signedIn:true,user:{name:'Guest',email:'',guest:true},settings:BASE_SET()};
+  const P=PERS[pid];const ev=(a)=>({id:a[0],name:a[1],cat:a[2],date:a[3],start:a[4],end:a[5],repeat:'none',focus:!!a[6],remind:!!a[6],desc:''});
+  return{pid,
+  cats:P.cats.map((n,i)=>n&&({id:CAT_IDS[i],name:n,color:CAT_COL[i],prod:!!P.prod[i]})).filter(Boolean),
+  events:P.past.map(ev).concat([
+    {id:'lw',name:P.lw[0],cat:P.lw[1],date:TODAY,start:P.lw[2],end:P.lw[3],repeat:'none',focus:false,remind:false,desc:''},
+    {id:'da',name:P.da[0],cat:P.da[1],date:TODAY,start:P.da[2],end:P.da[3],repeat:'none',focus:true,remind:true,desc:P.da[4]},
+    {id:'e5',name:P.e5[0],cat:P.e5[1],date:P.e5[2],start:P.e5[3],end:P.e5[4],repeat:'none',focus:false,remind:true,desc:P.e5[5]}
+  ]).concat(['2026-11-08','2026-11-15'].concat(genDates('weekly',null,TODAY)).map((d,i)=>({id:d===TODAY?'tm':'tm_'+i,name:P.series[0],cat:P.series[1],date:d,start:P.series[2],end:P.series[3],repeat:'weekly',focus:true,remind:false,desc:P.series[4],series:'S1'}))),
+  logs:[{id:'l1',date:TODAY,start:P.log[2],end:P.log[3],name:P.log[0],cat:P.log[1],kind:'focus',note:''}],
+  usage:P.usage.map(([app,start,end])=>({app,date:TODAY,start,end})),
+  apps:Object.fromEntries(Object.entries(P.apps).map(([k,[kind,cls]])=>[k,{kind,cls}])),
+  goals:{...P.goals,remind:true,after:10,checkin:true},stats:mergeWeek(P),
+  focus:null,goalsSet:true,signedIn:true,user:{name:P.name,email:P.email},settings:BASE_SET()
 }}
+const PS={};
+function mergeWeek(P){const st={...P.stats,week:{...P.stats.week}};if(!P.cats[2]){const fold=P.cats[3]?'pers':'work';st.week[fold]=st.week[fold].map((v,i)=>v+st.week.ent[i]);delete st.week.ent}return st}
 let S;
-let nav=[{s:'events'}];let draft=null;let ui={skipEv:{},logOpen:{},month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w',del:'one'};let toastMsg='';let toastT;
+let nav=[{s:'progress'}];let draft=null;let ui={skipEv:{},logOpen:{},month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w',del:'one'};let toastMsg='';let toastT;
 
 /* ---------- helpers ---------- */
 const cat=id=>S.cats.find(c=>c.id===id)||{name:'Other',color:'#9AA3B2'};
@@ -338,7 +442,7 @@ function syncLogs(d){S.logs.forEach(l=>{if(l.ev===d.id){l.name=d.name;l.cat=d.ca
 function futureOf(o){return o&&o.series?S.events.filter(e=>e.series===o.series&&e.date>o.date):[]}
 function applyRepeat(){const o=ui.orig,d=draft;const removed=futureOf(o).length;S.events=S.events.filter(e=>!(o.series&&e.series===o.series&&e.date>o.date)&&e.id!==d.id);let added=0;
   if(d.repeat==='none')S.events.push({...d,series:null});else{const evs=makeSeries(d,genDates(d.repeat,d.custom,d.date));S.events.push(...evs);added=evs.length-1}syncLogs(d);return{removed,added}}
-function saveScope(scope){const o=ui.orig,d=draft;const F=['name','cat','start','end','focus','remind','desc'];let n=0;
+function saveScope(scope){const o=ui.orig,d=draft;const F=['name','cat','start','end','focus','remind','desc','rem'];let n=0;
   if(scope==='future')S.events.forEach(e=>{if(o.series&&e.series===o.series&&e.date>o.date){F.forEach(f=>e[f]=d[f]);n++}});
   const i=S.events.findIndex(e=>e.id===d.id);S.events[i]={...d};syncLogs(d);return n}
 function nextLine(d){if(!draft)return'';const o=ui.orig;const changed=o&&repKey(o)!==repKey(d);const fut=futureOf(o);
@@ -356,30 +460,47 @@ function confirmBox(){const c=ui.confirm,d=draft,o=ui.orig;let h,b,btn;
     b='<p style="margin:0;color:#4F5A6D">'+b+'</p>'}
   else{h='Save changes to a repeating event';btn='Save';b='<p style="margin:0;color:#4F5A6D">“'+esc(o.name)+'” is part of a repeating series.</p><button class="radio" data-a="cscope" data-v="one" aria-pressed="'+(c.scope==='one')+'"><i></i>This event only ('+sLabel(d.date)+')</button><button class="radio" data-a="cscope" data-v="future" aria-pressed="'+(c.scope==='future')+'"><i></i>This and all future events</button>'}
   return '<div class="scrim" data-a="cclose"></div><div class="cmodal" role="alertdialog" aria-modal="true" aria-labelledby="cm-h"><h2 id="cm-h" style="margin:0;font-size:21px;font-weight:800">'+h+'</h2>'+b+'<div class="pair"><button class="btn ghost" data-a="cclose">Cancel</button><button class="btn'+(c.type==='rep'&&d.repeat==='none'?' dangerFill':'')+'" data-a="cok">'+btn+'</button></div></div>'}
+
 /* ---------- navigation ---------- */
 const TAB={events:'events',focus:'focus',progress:'progress',time:'time'};
-const group={events:'events','add-event':'events','event-log':'events','edit-entry':'events','edit-event':'events','delete-event':'events','new-category':'events','focus-start':'focus',focus:'focus','focus-event':'focus',nudge:'focus',progress:'progress','progress-empty':'progress','reports-day':'progress','reports-week':'progress',growth:'progress',time:'time','time-empty':'time',usage:'time','set-goals':'time'};
-function go(s,p={}){ui.sheet=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;if(INIT[s])INIT[s](p);nav.push({s,p});render()}
-function back(n=1){ui.sheet=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;for(let i=0;i<n&&nav.length>1;i++)nav.pop();render()}
-function tab(t){ui.sheet=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;const s=t==='focus'?(S.focus?'focus':'focus-start'):t==='progress'?(isNew()?'progress-empty':'progress'):t==='time'?(isNew()?'time-empty':'time'):t;if(INIT[s])INIT[s]({});nav=[{s}];render()}
+const group={events:'events','add-event':'events','event-log':'events','edit-entry':'events','edit-event':'events',event:'events','delete-event':'events','new-category':'events','focus-start':'focus',focus:'focus','focus-event':'focus',nudge:'focus',progress:'progress','progress-empty':'progress','reports-day':'progress','reports-week':'progress',growth:'progress',time:'time','time-empty':'time',usage:'time','set-goals':'time',login:'auth',signup:'auth',forgot:'auth',account:'account','edit-profile':'account'};
+function go(s,p={}){ui.sheet=null;ui.delcat=false;ui.more=null;ui.sw=false;ui.aconf=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;if(INIT[s])INIT[s](p);nav.push({s,p});render()}
+function back(n=1){ui.sheet=null;ui.delcat=false;ui.more=null;ui.sw=false;ui.aconf=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;for(let i=0;i<n&&nav.length>1;i++)nav.pop();render()}
+function tab(t){ui.sheet=null;ui.delcat=false;ui.more=null;ui.sw=false;ui.aconf=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;const s=t==='focus'?(S.focus?'focus':'focus-start'):t==='progress'?(isNew()?'progress-empty':'progress'):t==='time'?(isNew()?'time-empty':'time'):t;if(INIT[s])INIT[s]({});nav=[{s}];render()}
 const INIT={
-  'add-event':p=>{ui.orig=null;draft={name:'',cat:'work',date:p.date||ui.sel,start:p.start??900,end:p.end??960,repeat:'none',focus:true,remind:true,desc:''}},
+  'add-event':p=>{ui.orig=null;draft={name:'',cat:'work',date:p.date||ui.sel,start:p.start??900,end:p.end??960,repeat:'none',focus:true,remind:true,desc:'',rem:['10m']}},
   'edit-event':p=>{const e=S.events.find(x=>x.id===p.id);draft={...e};ui.orig={...e}},
   'add-event-x':()=>{},
   'edit-entry':p=>{const l=p.id&&S.logs.find(x=>x.id===p.id);draft=l?{...l}:{id:null,date:p.date||ui.logDate,start:p.start??nowMin()-30,end:p.end??nowMin(),name:p.name||'',cat:p.cat||'work',kind:'added',note:p.note||''}},
-  'new-category':()=>{ui.nc={name:'',color:COLORS[4],prod:false}},
-  'focus-start':()=>{ui.fs={name:'',cat:'work',len:25,remind:S.goals.remind,from:null}},
+  'new-category':p=>{const e=p&&p.edit&&cat(p.edit);ui.nc=e&&e.id?{name:e.name,color:e.color,prod:!!e.prod,edit:e.id}:{name:'',color:COLORS[4],prod:false}},
+  'edit-profile':()=>{ui.pd={...(S.user||{name:'',email:''})};ui.pdErr=null},
+  login:()=>{ui.auth={email:(ui.auth&&ui.auth.email)||'',err:null}},
+  signup:()=>{ui.auth={email:(ui.auth&&ui.auth.email)||'',err:null}},
+  forgot:()=>{ui.auth={email:(ui.auth&&ui.auth.email)||'',err:null,sent:false}},
+  'focus-start':()=>{ui.fs={name:'',cat:'work',len:S.settings.focusLen,remind:S.goals.remind,from:null}},
   'event-log':()=>{ui.logOpen={[TODAY]:true,[ui.logDate]:true}},
   'set-goals':()=>{ui.g={...S.goals};ui.sheet=null}
 };
 function upNext(){const n=nowMin();return evOn(TODAY).find(e=>e.end>n)||S.events.filter(e=>e.date>TODAY).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0]}
 
 /* ---------- chrome ---------- */
-const prof='<button class="ib prof" data-a="profile" aria-label="Profile">'+ic.prof+'</button>';
-const hdTab=t=>'<header class="hd"><div class="hdRow"><img class="logo" src="'+IMG.logo+'" alt="Momentum">'+prof+'</div><h1>'+t+'</h1></header>';
-const hdBack=t=>'<header class="hd"><div class="hdRow"><span style="width:44px"></span>'+prof+'</div><h1>'+t+'</h1></header>';
-function tabs(){const g=group[cur().s];return '<nav class="tabs" aria-label="Main">'+[['events','Events',ic.tEvents],['focus','Focus',ic.tFocus],['progress','Progress',ic.tProg],['time','Time',ic.tTime]].map(([k,n,i])=>'<button class="tab'+(g===k?' on':'')+'" data-tab="'+k+'"'+(g===k?' aria-current="page"':'')+'><span>'+i+'</span><span>'+n+'</span></button>').join('')+'</nav>'}
-const catChips=(sel,act)=>'<div class="chips">'+S.cats.map(c=>'<button type="button" class="chip" aria-pressed="'+(sel===c.id)+'" data-a="'+act+'" data-v="'+c.id+'"><span class="dot" style="background:'+c.color+'"></span>'+esc(c.name)+'</button>').join('')+'<button type="button" class="chip add" data-a="newcat" aria-label="Add a category">'+ic.plus+'</button></div>';
+const initials=n=>(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const pColor=()=>S.pid&&PERS[S.pid]?PERS[S.pid].color:'#1A66FF';
+const profBtn=()=>S.signedIn&&S.user&&!S.user.guest?'<button class="ib prof ini" style="background:'+pColor()+'" data-a="profile" aria-label="Switch account. Signed in as '+esc(S.user.name)+'">'+esc(initials(S.user.name))+'</button>':'<button class="ib prof" data-a="profile" aria-label="'+(S.signedIn?'Switch account. Using a guest account':'Log in')+'">'+ic.prof+'</button>';
+const hdTab=t=>'<header class="hd"><div class="hdRow"><img class="logo" src="'+IMG.logo+'" alt="Momentum">'+profBtn()+'</div><h1>'+t+'</h1></header>';
+const hdBack=t=>'<header class="hd"><div class="hdRow"><button type="button" class="hdBk" data-a="back" aria-label="Back" hidden>'+ic.back+'<span>Back</span></button><span class="hdBkSp" style="width:44px"></span>'+profBtn()+'</div><h1>'+t+'</h1></header>';
+function tabs(){const g=group[cur().s];return '<nav class="tabs" aria-label="Main">'+[['progress','Progress',ic.tProg],['events','Events',ic.tEvents],['focus','Focus',ic.tFocus],['time','Time',ic.tTime]].map(([k,n,i])=>'<button class="tab'+(g===k?' on':'')+'" data-tab="'+k+'"'+(g===k?' aria-current="page"':'')+'><span>'+i+'</span><span>'+n+'</span></button>').join('')+'</nav>'}
+const catOrder=()=>{const ids=S.cats.map(c=>c.id);const r=(S.recent||[]).filter(id=>ids.includes(id));return r.concat(ids.filter(id=>!r.includes(id))).map(id=>cat(id))};
+function useCat(id){if(!id||!S.cats.some(c=>c.id===id))return;S.recent=[id].concat((S.recent||catOrder().map(c=>c.id)).filter(x=>x!==id))}
+const CAT_ICON={work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',fitness:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',personal:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/>'};
+const catMark=(c,sz=16)=>{const p=CAT_ICON[(c.name||'').trim().toLowerCase()];return p?'<svg class="cicon" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="none" stroke="'+c.color+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>':'<span class="dot" style="background:'+c.color+'"></span>'};
+const chipB=(c,sel,act)=>{const ed=sel===c.id&&c.custom;return '<button type="button" class="chip'+(ed?' editable':'')+'" aria-pressed="'+(sel===c.id)+'" data-a="'+(ed?'catedit':act)+'" data-v="'+c.id+'"'+(ed?' aria-label="'+esc(c.name)+', selected. Tap to edit or delete this category"':'')+'>'+catMark(c)+esc(c.name)+(ed?'<svg class="pen" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>':'')+'</button>'};
+const catChips=(sel,act)=>{const all=catOrder();let top=all,rest=[];if(all.length>4){top=all.slice(0,4);if(sel&&!top.some(c=>c.id===sel)){top=[cat(sel)].concat(top.slice(0,3))}rest=all.filter(c=>!top.includes(c))}
+  return '<div class="chips">'+top.map(c=>chipB(c,sel,act)).join('')+(rest.length?'<button type="button" class="chip more" data-a="catmore" data-v="'+act+'" aria-haspopup="dialog" aria-label="More categories, '+rest.length+' more">More<span class="mc">'+rest.length+'</span></button>':'')+'<button type="button" class="chip add" data-a="newcat" aria-label="Add a category">'+ic.plus+'</button></div>'};
+function moreSheet(){const m=ui.more;const all=catOrder();const shown=new Set([...app.querySelectorAll('.chips .chip[data-v]')].map(b=>b.dataset.v));const rest=all.filter(c=>!shown.has(c.id));
+  return '<div class="scrim" data-a="moreclose"></div><div class="sheet anim moresheet" role="dialog" aria-modal="true" aria-labelledby="more-h"><div class="shHd"><span></span><b id="more-h">More categories</b><button class="btn text" style="width:auto;height:44px;color:#1A66FF" data-a="moreclose">Done</button></div>'
+  +'<p class="moreh">Most recently used first. Pick one to use it; it moves to the front.</p><div class="morelist">'+(m.rest||rest).map(c=>'<button type="button" class="morerow" data-a="morepick" data-v="'+c.id+'" aria-pressed="'+(m.sel===c.id)+'">'+catMark(c,18)+'<span>'+esc(c.name)+'</span>'+(m.sel===c.id?'<span class="swchk" aria-hidden="true">'+ic.check+'</span>':'')+'</button>').join('')+'</div>'
+  +'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-a="morenew">'+ic.plus+' New category</button></div></div>'}
 const seg=(opts,sel,act)=>'<div class="seg">'+opts.map(([v,l])=>'<button type="button" aria-pressed="'+(String(sel)===String(v))+'" data-a="'+act+'" data-v="'+v+'">'+l+'</button>').join('')+'</div>';
 const sw=(on,act,label)=>'<button type="button" class="sw" role="switch" aria-checked="'+!!on+'" data-a="'+act+'" aria-label="'+label+'"></button>';
 const tog=(t,s,on,act)=>'<div class="tog"><div><b>'+t+'</b><small>'+s+'</small></div>'+sw(on,act,t)+'</div>';
@@ -402,23 +523,48 @@ V.events=()=>{
     cells+='<button type="button" class="day'+(out?' out':'')+(s===TODAY?' today':'')+(s===ui.sel?' sel':'')+'" data-a="pick" data-v="'+s+'" aria-label="'+D(s).toLocaleDateString('en-US',{month:'long',day:'numeric'})+(dots?', has events':'')+'"'+(s===ui.sel?' aria-pressed="true"':'')+'>'+d.getDate()+'<span class="dots">'+dots+'</span></button>'}
   const list=evOn(ui.sel);
   return hdTab('Events')+'<main class="main"><section class="cal">'+ymOverlay('main')+'<div class="calHd"><button class="ib" data-a="month" data-v="-1" aria-label="Previous month">'+ic.prev+'</button>'+calTitle('main',first)+'<button class="ib" data-a="month" data-v="1" aria-label="Next month">'+ic.next+'</button></div><div class="grid7">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<span class="dow">'+d+'</span>').join('')+'</div><div class="grid7">'+cells+'</div><div class="legend">'+S.cats.map(c=>'<span><i style="background:'+c.color+'"></i>'+esc(c.name)+'</span>').join('')+'</div></section>'
-  +'<section class="card"><h2 class="lbl">'+(ui.sel===TODAY?'Today · ':'')+dLabel(ui.sel)+'</h2>'+(list.length?list.map(e=>'<button class="evRow" data-a="openev" data-v="'+e.id+'"><span class="bar" style="background:'+cat(e.cat).color+'"></span><span class="t">'+fmtT(e.start)+'</span><span class="n">'+esc(e.name)+'</span><span class="c">'+esc(cat(e.cat).name)+'</span></button>').join(''):'<p class="empty">Nothing planned. Tap Add Event to plan this day.</p>')+'</section>'
+  +'<section class="card daycard"><h2 class="lbl">'+(ui.sel===TODAY?'Today · ':'')+dLabel(ui.sel)+(list.length?' · '+list.length+(list.length>1?' events':' event'):'')+'</h2>'+(list.length?'<div class="dlist" tabindex="0" aria-label="Events on this day">'+list.map(e=>'<button class="evRow" data-a="openev" data-v="'+e.id+'"><span class="bar" style="background:'+cat(e.cat).color+'"></span><span class="t">'+fmtT(e.start)+'</span><span class="n">'+esc(e.name)+'</span><span class="c">'+esc(cat(e.cat).name)+'</span></button>').join('')+'</div>':'<p class="empty">Nothing planned. Tap Add Event to plan this day.</p>')+'</section>'
   +'<div class="pair" style="margin-top:auto"><button class="btn" data-go="add-event">Add Event</button><button class="btn ghost" data-a="openlog">Event log</button></div></main>'+tabs()};
 
-function eventForm(title,isEdit){const d=draft;return hdBack(title)+'<main class="main pad">'+fld('f-name','Event name',inp('f-name',d.name,'name'))
+const REM=[['1d','1 day'],['1h','1 hour'],['10m','10 min']];
+const remOf=e=>e.rem||['10m'];
+const remText=e=>{const r=REM.filter(x=>remOf(e).includes(x[0])).map(x=>x[1]);return r.length?(r.length>1?r.slice(0,-1).join(', ')+' and '+r[r.length-1]:r[0])+' before':'No reminders'};
+const remPick=d=>'<div class="fld"><h2 class="lbl" id="remlbl">Remind me before</h2><div class="chips remchips" role="group" aria-labelledby="remlbl">'+REM.map(([k,n])=>{const on=remOf(d).includes(k);return '<button type="button" class="chip remchip" aria-pressed="'+on+'" data-a="drem" data-v="'+k+'">'+(on?ic.check:'')+n+'</button>'}).join('')+'</div><small class="remhint">Pick as many as you like.</small></div>';
+function eventForm(title,isEdit){const d=draft;return hdBack(title)+'<main class="main pad">'+fld('f-name','Event name',inp('f-name',d.name,'name'))+fld('f-desc','Description','<textarea class="inp" id="f-desc" data-k="desc">'+esc(d.desc)+'</textarea>')
++(ui.orig&&d.id&&d.focus&&happened(d)?appsBlock(d.date,d.start,d.end,'During this event\'s focus block'):'')
   +'<div class="fld"><h2 class="lbl">Category</h2>'+catChips(d.cat,'dcat')+'</div>'+timeRow(d)
   +'<div class="fld"><h2 class="lbl">Repeat event</h2>'+seg([['none','None'],['daily','Daily'],['weekly','Weekly'],['custom','Custom']],d.repeat,'drep')+(d.repeat==='custom'&&d.custom?'<button type="button" class="repSum" data-a="drep" data-v="custom">'+esc(repSummary(d.custom,d.date))+'<span>Edit</span></button>':'')+nextLine(d)+'</div>'
+  +remPick(d)
   +'<div class="card">'+tog('Start focus mode automatically','Focus starts and ends with this event and logs the apps and websites you use',d.focus,'dfocus')+tog('Distraction reminders','Nudge me if I drift off-task',d.remind,'dremind')+'</div>'
-  +(ui.orig&&d.id&&d.focus&&happened(d)?appsBlock(d.date,d.start,d.end,'During this event\'s focus block'):'')+fld('f-desc','Description','<textarea class="inp" id="f-desc" data-k="desc">'+esc(d.desc)+'</textarea>')
+  
   +'<div class="btns">'+(isEdit?'<button class="btn" data-a="saveev">Save changes</button><button class="btn danger" data-go="delete-event">Delete event</button>':'<button class="btn" data-a="addev">Add Event</button>')+'<button class="btn text" data-a="back">Back</button></div></main>'}
 V['add-event']=()=>eventForm('Add Event',false);
 V['edit-event']=()=>eventForm('Edit Event',true);
+V['event']=()=>{const e=S.events.find(x=>x.id===(nav[nav.length-1].p||{}).id);if(!e)return hdBack('Event')+'<main class="main pad"><p class="empty">This event was deleted.</p><div class="btns"><button class="btn text" data-a="back">Back</button></div></main>';
+  const c=cat(e.cat);const st=happened(e)?['done','Done']:started(e)?['now','Happening now']:['up','Planned'];
+  const repT=e.repeat==='none'||!e.repeat?'Does not repeat':e.repeat==='daily'?'Every day':e.repeat==='weekly'?'Every week on '+D(e.date).toLocaleDateString('en-US',{weekday:'long'}):(e.custom?repSummary(e.custom,e.date):'Custom');
+  const row=(icn,lbl,val)=>'<div class="evdRow"><span class="evdIc" aria-hidden="true">'+icn+'</span><div><small>'+lbl+'</small><b>'+val+'</b></div></div>';
+  const clk='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const rpt='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>';
+  const cal='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  const onoff=v=>'<span class="evdOn'+(v?' on':'')+'">'+(v?'On':'Off')+'</span>';
+  return hdBack('Event')+'<main class="main pad">'
+  +'<section class="card evdHead" style="border-left:6px solid '+c.color+'"><div class="evdTop"><span class="chip evdCat">'+catMark(c)+esc(c.name)+'</span><span class="evdSt '+st[0]+'">'+st[1]+'</span></div><h2 class="evdName">'+esc(e.name)+'</h2></section>'
++(e.desc?'<section class="card"><h2 class="lbl">Description</h2><p class="evdDesc">'+esc(e.desc)+'</p></section>':'')
+  +(e.focus&&happened(e)?appsBlock(e.date,e.start,e.end,'During this event\'s focus block'):'')
+  +'<section class="card">'+row(cal,'Date',(e.date===TODAY?'Today, ':'')+D(e.date).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+row(clk,'Time',fmtT(e.start)+' – '+fmtT(e.end)+' · '+dur(e.end-e.start))+row(rpt,'Repeats',esc(repT))+row(ic.bell,'Reminders',remText(e))+'</section>'
+  +'<section class="card"><div class="evdSet"><span>Start focus mode automatically</span>'+onoff(e.focus)+'</div><div class="evdSet"><span>Distraction reminders</span>'+onoff(e.remind)+'</div></section>'
+  +'<div class="btns evdBtns"><button class="btn" data-a="editev" data-v="'+e.id+'">'+ic.pen+'Edit event</button><button class="btn text" data-a="back">Back</button></div></main>'};
 
-V['new-category']=()=>{const c=ui.nc;return hdBack(esc(nav.length>1?{'add-event':'Add Event','edit-event':'Edit Event','edit-entry':'Edit Entry','focus-start':'Focus',focus:'Focus'}[nav[nav.length-2].s]||'New category':'New category'))+'<main class="main pad"><h2 style="margin:0;font-size:22px;font-weight:800">New category</h2>'+fld('nc-name','Name','<input class="inp" id="nc-name" value="'+esc(c.name)+'" data-nc="name" placeholder="e.g. Gym">')
+
+V['new-category']=()=>{const c=ui.nc;return hdBack(c.edit?'Edit Category':esc(nav.length>1?{'add-event':'Add Event','edit-event':'Edit Event','edit-entry':'Edit Entry','focus-start':'Focus',focus:'Focus'}[nav[nav.length-2].s]||'New category':'New category'))+'<main class="main pad">'+(c.edit?'':'<h2 style="margin:0;font-size:22px;font-weight:800">New category</h2>')+fld('nc-name','Name','<input class="inp" id="nc-name" value="'+esc(c.name)+'" data-nc="name" placeholder="e.g. Gym">')
   +'<div class="fld"><h2 class="lbl">Color</h2><div class="chips">'+COLORS.map((x,i)=>'<button type="button" class="swatch" style="background:'+x+'" aria-pressed="'+(c.color===x)+'" data-a="ncol" data-v="'+x+'" aria-label="Color '+(i+1)+'"></button>').join('')+'</div></div>'
   +'<div class="card">'+tog('Counts as productive time','Adds to your focus goal and streak',c.prod,'nprod')+'</div>'
   +'<div class="fld"><h2 class="lbl">Preview</h2><div class="chips"><span class="chip" aria-pressed="true" id="ncprev"><span class="dot" style="background:'+c.color+'"></span><span id="ncname">'+esc(c.name||'Gym')+'</span></span></div></div>'
-  +'<div class="btns"><button class="btn" data-a="savecat">Save category</button><button class="btn text" data-a="back">Cancel</button></div></main>'};
+  +(c.edit?'<p class="empty">'+catUse(c.edit)+'</p>':'')+'<div class="btns"><button class="btn" data-a="savecat">'+(c.edit?'Save changes':'Save category')+'</button>'+(c.edit?'<button class="btn danger" data-a="delcatask">Delete category</button>':'')+'<button class="btn text" data-a="back">Cancel</button></div></main>'};
+const catFallback=id=>(S.cats.find(c=>c.id!==id&&c.id==='pers')||S.cats.find(c=>c.id!==id)).id;
+function catUse(id){const n=S.events.filter(e=>e.cat===id).length,l=S.logs.filter(x=>x.cat===id).length;return n||l?'Used by '+(n?n+(n>1?' events':' event'):'')+(n&&l?' and ':'')+(l?l+(l>1?' focus sessions':' focus session'):'')+'.':'Not used by any events yet.'}
+function catConf(){const c=cat(ui.nc.edit);const fb=cat(catFallback(c.id));const n=S.events.filter(e=>e.cat===c.id).length+S.logs.filter(x=>x.cat===c.id).length;return '<div class="scrim" data-a="delcatno"></div><div class="cmodal" role="alertdialog" aria-modal="true" aria-labelledby="cm-h"><h2 id="cm-h" style="margin:0;font-size:21px;font-weight:800">Delete “'+esc(c.name)+'”?</h2><p style="margin:0;color:#4F5A6D">'+(n?n+(n>1?' items use':' item uses')+' this category. They\'ll move to '+esc(fb.name)+'.':'Nothing uses this category yet.')+' This can\'t be undone.</p><div class="pair"><button class="btn ghost" data-a="delcatno">Cancel</button><button class="btn dangerFill" data-a="delcatok">Delete</button></div></div>'}
 
 const chevD='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const chevU='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
@@ -437,7 +583,9 @@ function weekCal(ws){const [y,m]=ui.wcalMonth.split('-').map(Number);const first
 const CLS={prod:{n:'Productive',c:'#1F8A5B'},ent:{n:'Entertainment',c:'#E07A12'},social:{n:'Social media',c:'#C2185B'}};
 const happened=e=>e.date<TODAY||(e.date===TODAY&&e.end<=nowMin());
 const started=e=>e.date<TODAY||(e.date===TODAY&&e.start<=nowMin());
-function usageIn(date,s0,e0,raw){if(date===TODAY&&!raw)e0=Math.min(e0,nowMin());const m={};S.usage.forEach(u=>{if(u.date!==date)return;const a=Math.max(s0,u.start),b=Math.min(e0,u.end);if(b>a){m[u.app]=m[u.app]||{app:u.app,min:0,first:a};m[u.app].min+=b-a}});return Object.values(m).sort((x,y)=>x.first-y.first)}
+function focusRanges(date){return S.events.filter(e=>e.date===date&&e.focus).map(e=>[e.start,e.end]).concat(S.logs.filter(l=>l.date===date).map(l=>[l.start,l.end]))}
+function trackedMin(date,a,b){const st=S.settings;if(st.track&&st.trackOut)return b-a;if(!st.track&&!st.trackOut)return 0;const fr=focusRanges(date);let fin=0;for(let t=a;t<b;t++)if(fr.some(r=>t>=r[0]&&t<r[1]))fin++;return st.track?fin:b-a-fin}
+function usageIn(date,s0,e0,raw){if(date===TODAY&&!raw)e0=Math.min(e0,nowMin());const m={};S.usage.forEach(u=>{if(u.date!==date)return;const a=Math.max(s0,u.start),b=Math.min(e0,u.end);const t=b>a?trackedMin(date,a,b):0;if(t>0){m[u.app]=m[u.app]||{app:u.app,min:0,first:a};m[u.app].min+=t}});return Object.values(m).sort((x,y)=>x.first-y.first)}
 const appIc=a=>'<span class="appic" aria-hidden="true">'+((S.apps[a]||{}).kind==='site'?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>':esc(a[0]))+'</span>';
 const clsPill=a=>{const c=(S.apps[a]||{}).cls;return '<button type="button" class="clsbtn" data-a="clscycle" data-app="'+esc(a)+'" style="'+(c?'background:'+CLS[c].c+';color:#fff;border-color:'+CLS[c].c:'')+'" aria-label="'+esc(a)+' is '+(c?CLS[c].n:'not labeled')+'. Tap to change">'+(c?CLS[c].n:'Add label')+'</button>'};
 function appsBlock(date,s0,e0,title,raw){const us=usageIn(date,s0,e0,raw);return '<section class="card"><h2 class="lbl">'+title+'</h2>'+(us.length?us.map(u=>'<div class="approw">'+appIc(u.app)+'<div class="apn"><b>'+esc(u.app)+'</b><small>'+((S.apps[u.app]||{}).kind==='site'?'Website':'App')+' · '+dur(u.min)+'</small></div>'+clsPill(u.app)+'</div>').join(''):'<p class="empty">No other apps or websites. Nice focus.</p>')+'<button type="button" class="linkbtn" data-go="usage">See all app &amp; website usage</button></section>'}
@@ -447,7 +595,7 @@ const calIc='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke=
 function itemRow(it){if(it.log){const l=it.log,c=cat(l.cat);
     return '<div class="log sess"><span class="bar" style="background:repeating-linear-gradient(180deg,'+c.color+' 0 5px,transparent 5px 9px)"></span><div><small>'+fmtT(l.start).replace(/ (AM|PM)$/,'')+' – '+fmtT(l.end)+'</small><b>'+esc(l.name)+'</b><small><span class="kind fs">'+tmIc+'Focus session</span> '+esc(c.name)+' · '+dur(l.end-l.start)+'</small></div><button class="ib" data-a="editlog" data-v="'+l.id+'" aria-label="Edit focus session '+esc(l.name)+'">'+ic.pen+'</button></div>'}
   const e=it.ev,c=cat(e.cat);const up=!started(e);
-  return '<div class="log'+(up?' up':'')+'"><span class="bar" style="background:'+c.color+'"></span><div><small>'+fmtT(e.start).replace(/ (AM|PM)$/,'')+' – '+fmtT(e.end)+'</small><b>'+esc(e.name)+'</b><small><span class="kind ev">'+calIc+'Event</span> '+esc(c.name)+(up?' · planned':e.focus?' · focus logged':'')+(e.series?' · repeats':'')+'</small></div><button class="ib" data-a="openev" data-v="'+e.id+'" aria-label="Edit event '+esc(e.name)+'">'+ic.pen+'</button></div>'}
+  return '<div class="log'+(up?' up':'')+'"><span class="bar" style="background:'+c.color+'"></span><div><small>'+fmtT(e.start).replace(/ (AM|PM)$/,'')+' – '+fmtT(e.end)+'</small><b>'+esc(e.name)+'</b><small><span class="kind ev">'+calIc+'Event</span> '+esc(c.name)+(up?' · planned':e.focus?' · focus logged':'')+(e.series?' · repeats':'')+'</small></div><button class="ib" data-a="editev" data-v="'+e.id+'" aria-label="Edit event '+esc(e.name)+'">'+ic.pen+'</button></div>'}
 V['event-log']=()=>{const ws=addDays(ui.logDate,-D(ui.logDate).getDay());const we=addDays(ws,6);
   const days=[0,1,2,3,4,5,6].map(i=>addDays(ws,i));
   return hdBack('Event Log')+'<main class="main"><div class="dayNav"><button class="ib" data-a="logweek" data-v="-1" aria-label="Previous week">'+ic.prev+'</button><button type="button" class="wkbtn" id="wkbtn" data-a="wktoggle" aria-expanded="'+!!ui.wcal+'" aria-label="Pick a week. Showing '+sLabel(ws)+' to '+sLabel(we)+'">'+(ws<=TODAY&&TODAY<=we?'This week · ':'')+sLabel(ws)+' – '+(ws.slice(0,7)===we.slice(0,7)?D(we).getDate():sLabel(we))+'<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="ib" data-a="logweek" data-v="1" aria-label="Next week">'+ic.next+'</button></div>'+(ui.wcal?weekCal(ws):'')
@@ -496,10 +644,12 @@ V.notification=()=>{const {f,min}=nudgeInfo();return '<div class="other"><div st
 
 V.nudge=()=>{const {f,min}=nudgeInfo();return hdTab('Focus')+'<main class="main pad" style="text-align:center;align-items:center"><img class="pup" src="'+IMG.sad+'" alt="Momentum pup looking sad" width="190" height="190"><h2 style="margin:0;font-size:26px;font-weight:800">Time to refocus?</h2><p style="margin:0;color:#4F5A6D">You\'ve spent '+min+' min on YouTube during your '+esc(cat(f.cat).name)+' focus block “'+esc(f.name)+'”.</p><div class="btns" style="width:100%"><button class="btn" data-a="refocus">Refocus now</button><button class="btn ghost" data-a="snooze">5 more minutes</button><button class="btn text" data-a="asbreak">It was a break, log it as Break</button></div></main>'+tabs()};
 
-V.progress=()=>{const up=S.events.filter(e=>e.date>TODAY).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,2);const R=44,C=2*Math.PI*R;
+function pupMood(){const c=S.stats.cons;return c<=10?{img:IMG.bone,cls:'bone',alt:'Momentum pup lying down as a skeleton',h:'Your pup needs you',t:'Consistency is at '+c+'%. Plan one small event today to bring it back.'}:c<50?{img:IMG.sad,cls:'sad',alt:'Momentum pup looking sad',h:S.stats.streak?S.stats.streak+'-day streak':'No streak yet',t:'Consistency dipped below 50%. Let\'s get back on track.'}:{img:IMG.pup,cls:'',alt:'Momentum pup mascot',h:S.stats.streak?S.stats.streak+'-day streak!':'Start a streak today',t:S.stats.streak>=5?'You\'re on a roll.':'Keep it going.'}}
+V.progress=()=>{const M=pupMood();const up=S.events.filter(e=>e.date>TODAY).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,2);const R=44,C=2*Math.PI*R;
   return hdTab('Progress')+'<main class="main"><section class="card"><h2 class="lbl">Upcoming Events</h2>'+(up.length?up.map(e=>'<button class="evRow" data-a="openev" data-v="'+e.id+'"><span class="bar" style="background:'+cat(e.cat).color+'"></span><span class="t">'+sLabel(e.date)+'<br><span style="font-weight:500">'+fmtT(e.start)+'</span></span><span class="n">'+esc(e.name)+'</span><span class="c">'+esc(cat(e.cat).name)+'</span></button>').join(''):'<p class="empty">No upcoming events.</p>')+'</section>'
-  +'<section class="card" style="flex-direction:row;align-items:center;gap:12px"><div style="flex:1"><b style="font-size:20px;display:block">3-day streak!</b><span style="color:#4F5A6D">Keep it going.</span></div><img src="'+IMG.pup+'" alt="Momentum pup mascot" width="110" height="110"></section>'
-  +'<section class="card" style="flex-direction:row;align-items:center;gap:16px"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="72 percent consistency"><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#E1E5EC" stroke-width="10"/><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#1A66FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*.28+'" transform="rotate(-90 52 52)"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">72%</text></svg><div><b style="font-size:17px">Consistency this week</b><br><span style="color:#4F5A6D;font-size:14px">You stuck to your plan on 5 of 7 days.</span></div></section>'
+  +'<section class="card" style="flex-direction:row;align-items:center;gap:12px;padding:10px 14px"><div style="flex:1"><b style="font-size:20px;display:block">'+M.h+'</b><span style="color:#4F5A6D">'+M.t+'</span></div><img class="mood '+M.cls+'" src="'+M.img+'" alt="'+M.alt+'" width="88" height="88"></section>'
+  +'<section class="card" style="flex-direction:row;align-items:center;gap:16px"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="'+S.stats.cons+' percent consistency"><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#E1E5EC" stroke-width="10"/><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#1A66FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-S.stats.cons/100)+'" transform="rotate(-90 52 52)"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+S.stats.cons+'%</text></svg><div><b style="font-size:17px">Consistency this week</b><br><span style="color:#4F5A6D;font-size:14px">You stuck to your plan on '+S.stats.days+' of 7 days.</span></div></section>'
+  +'<div class="hint">'+ic.spark+'<span><b>Pattern spotted.</b> '+esc(S.stats.pattern)+'</span></div>'
   +'<div class="pair" style="margin-top:auto"><button class="btn ghost" data-go="growth">Growth</button><button class="btn" data-a="openrep">Reports</button></div></main>'+tabs()};
 
 V['progress-empty']=()=>hdTab('Progress')+'<main class="main"><section class="card"><h2 class="lbl">Upcoming Events</h2><p class="empty">No events yet</p><button class="btn ghost" style="height:44px;font-size:15px" data-go="add-event">Add your first event</button></section>'
@@ -520,35 +670,35 @@ V['reports-day']=()=>{const L=repItems(ui.repDate);const tot=totals(L);const all
   +'<div class="btns"><button class="btn ghost" data-a="openlogrep">See &amp; edit event log</button><button class="btn text" data-a="back">Back</button></div></main>'};
 
 const WEEK={work:[3,3,2.5,3,2.5,0,0],school:[2,2.5,2,2,1.5,1,.5],ent:[1,.5,1,.5,1,2.5,2.5],pers:[.5,.5,1,.5,1,1.5,1]};
-V['reports-week']=()=>{const f=[1,.86,.93,.8][Math.min(3,-ui.week)]||1;const wk=Object.fromEntries(Object.entries(WEEK).map(([k,a])=>[k,a.map(v=>v*f)]));
+V['reports-week']=()=>{const f=[1,.86,.93,.8][Math.min(3,-ui.week)]||1;const wk=Object.fromEntries(Object.entries(S.stats.week).map(([k,a])=>[k,a.map(v=>v*f)]));
   const days=[0,1,2,3,4,5,6].map(i=>Object.keys(wk).reduce((s,k)=>s+wk[k][i],0));const mx=Math.max(...days);const tot=Object.entries(wk).map(([k,a])=>[k,a.reduce((x,y)=>x+y,0)*60]).sort((a,b)=>b[1]-a[1]);const all=tot.reduce((a,b)=>a+b[1],0);
   const end=addDays(TODAY,ui.week*7),st=addDays(end,-6);
   return hdBack('Reports')+'<main class="main">'+repSeg('w')+'<div class="dayNav"><button class="ib" data-a="week" data-v="-1" aria-label="Previous week">'+ic.prev+'</button><b>'+sLabel(st)+' – '+D(end).getDate()+' · '+dur(all)+' tracked</b><button class="ib" data-a="week" data-v="1" aria-label="Next week"'+(ui.week>=0?' disabled style="opacity:.3"':'')+'>'+ic.next+'</button></div>'
   +'<section class="card"><div class="bars">'+['M','T','W','T','F','S','S'].map((d,i)=>'<div><div class="stk" style="height:'+days[i]/mx*100+'%">'+Object.keys(wk).map(k=>'<i style="display:block;height:'+(wk[k][i]/days[i]*100)+'%;background:'+cat(k).color+'"></i>').join('')+'</div><small>'+d+'</small></div>').join('')+'</div></section>'
   +'<section class="card"><h2 class="lbl">Where your time went</h2>'+tot.map(([k,v])=>{const c=cat(k);return '<div class="stat"><b style="flex:1">'+esc(c.name)+'</b><small>'+dur(v)+' · '+Math.round(v/all*100)+'%</small></div><div class="meter"><i style="width:'+v/all*100+'%;background:'+c.color+'"></i></div>'}).join('')+'</section>'
-  +'<div class="hint">'+ic.spark+'<span><b>Pattern spotted.</b> Your most focused hours are 9–11 AM. Entertainment time climbs on weekends.</span></div>'
+  +'<div class="hint">'+ic.spark+'<span><b>Pattern spotted.</b> '+esc(S.stats.pattern)+'</span></div>'
   +'<div class="btns"><button class="btn ghost" data-a="openlogrep">See &amp; edit event log</button><button class="btn text" data-a="back">Back</button></div></main>'};
 
 const GROW={'4w':{l:['W5','W6','W7','W8'],v:[58,63,66,72]},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:[41,45,50,48,58,63,66,72]},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[30,35,41,50,63,72]}};
-V.growth=()=>{const g=GROW[ui.growth];const W=326,H=150,px=14,py=16;const xs=i=>px+i*(W-2*px)/(g.v.length-1),ys=v=>H-py-(v-20)/(80-20)*(H-2*py);
+V.growth=()=>{const G=S.stats.grow||[20,20,20,20,20,20,20,20];const g={'4w':{l:['W5','W6','W7','W8'],v:G.slice(4)},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:G},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[.42,.5,.6,.72,.88,1].map(f=>Math.round(20+(G[7]-20)*f))}}[ui.growth];const W=326,H=150,px=14,py=16;const xs=i=>px+i*(W-2*px)/(g.v.length-1),ys=v=>H-py-(v-20)/(80-20)*(H-2*py);
   const pts=g.v.map((v,i)=>xs(i)+','+ys(v)).join(' ');const gain=g.v[g.v.length-1]-g.v[0];
   return hdBack('Growth')+'<main class="main">'+seg([['4w','4 weeks'],['8w','8 weeks'],['6m','6 months']],ui.growth,'grow')
   +'<section class="card"><div class="stat"><b>Productivity score</b><small style="color:#1F8A5B;font-weight:700">↑ '+gain+' pts since '+g.l[0]+'</small></div><svg width="100%" viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="Score rose from '+g.v[0]+' to '+g.v[g.v.length-1]+'"><polyline points="'+px+','+(H-py)+' '+pts+' '+xs(g.v.length-1)+','+(H-py)+'" fill="#E3ECFF" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="#1A66FF" stroke-width="3" stroke-linejoin="round"/>'+g.v.map((v,i)=>'<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="4" fill="#fff" stroke="#1A66FF" stroke-width="2"/>').join('')+'<text x="'+xs(g.v.length-1)+'" y="'+(ys(g.v[g.v.length-1])-10)+'" text-anchor="end" font-size="13" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+g.v[g.v.length-1]+'</text>'+g.l.map((l,i)=>'<text x="'+xs(i)+'" y="'+(H+14)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#4F5A6D" font-family="Inter,sans-serif">'+l+'</text>').join('')+'</svg></section>'
   +'<section class="card"><h2 class="lbl">This week vs last week</h2><div class="cmp"><b>Focus time</b><span>14h 20m</span><span class="up">+1h 20m</span><small>Last week</small><small>13h</small><span></span><b>Completion</b><span>67%</span><span class="up">+9 pts</span><small>Last week</small><small>58%</small><span></span><b>Distractions</b><span>6</span><span class="up">5 fewer</span><small>Last week</small><small>11</small><span></span></div></section>'
-  +'<section class="card" style="flex-direction:row;align-items:center;gap:10px"><img src="'+IMG.pup+'" alt="" width="70" height="70"><span>You\'re improving 4 weeks in a row. Best streak so far: <b>5 days</b>.</span></section><div class="btns"><button class="btn text" data-a="back">Back</button></div></main>'};
+  +'<section class="card" style="flex-direction:row;align-items:center;gap:10px"><img class="mood sm '+pupMood().cls+'" src="'+pupMood().img+'" alt="" width="70" height="70"><span>'+(S.stats.grow?(G[7]>G[3]?'You\'re up '+(G[7]-G[3])+' points over 4 weeks.':'Steady over the last 4 weeks.')+' Best streak so far: <b>'+S.stats.best+' days</b>.':'Your growth shows up here after your first week.')+'</span></section><div class="btns"><button class="btn text" data-a="back">Back</button></div></main>'};
 
 function prodToday(){return repItems(TODAY).filter(l=>cat(l.cat).prod).reduce((s,l)=>s+l.end-l.start,0)}
 function clsToday(c){return usageIn(TODAY,0,1440).filter(u=>(S.apps[u.app]||{}).cls===c).reduce((s,u)=>s+u.min,0)}
 V.time=()=>{const g=S.goals;const p=prodToday();const pct=Math.min(100,Math.round(p/g.focus*100));const ent=clsToday('ent'),soc=clsToday('social'),unl=usageIn(TODAY,0,1440).filter(u=>!(S.apps[u.app]||{}).cls).length;
-  const hit=[false,false,false,false,true,true,p>=g.focus*0.5];
+  const hit=[0,1,2,3,4,5].map(i=>S.stats.hit.includes(i)).concat([p>=g.focus*0.5]);
   return hdTab('Time Management')+'<main class="main"><button class="card" data-go="set-goals" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>Productivity goal</b><span class="big2">'+pct+'%</span></div><div class="meter"><i style="width:'+pct+'%;background:#1A66FF"></i></div><small style="color:#4F5A6D">'+dur(p)+' of '+dur(g.focus)+' focus today</small></button>'
-  +'<button class="card" data-go="set-goals" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>Weekly event completion</b><span class="big2">67%</span></div><div class="meter" style="position:relative"><i style="width:67%;background:#1F8A5B"></i></div><small style="color:#4F5A6D">8 of 12 events done · target '+g.completion+'%</small></button>'
+  +'<button class="card" data-go="set-goals" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>Weekly event completion</b><span class="big2">'+(S.stats.of?Math.round(S.stats.done/S.stats.of*100):0)+'%</span></div><div class="meter" style="position:relative"><i style="width:'+(S.stats.of?Math.round(S.stats.done/S.stats.of*100):0)+'%;background:#1F8A5B"></i></div><small style="color:#4F5A6D">'+S.stats.done+' of '+S.stats.of+' events done · target '+g.completion+'%</small></button>'
   +'<section class="card"><div class="stat"><b>Productivity streak</b><span class="big2">'+hit.filter(Boolean).length+'/7</span></div><div class="streak">'+['M','T','W','T','F','S','S'].map((d,i)=>'<span><i class="'+(hit[i]?'hit':'')+(i===6?' now':'')+'">'+(hit[i]?ic.check:'')+'</i>'+d+'</span>').join('')+'</div><small style="color:#4F5A6D">This week · Mon–Sun · goal '+g.streak+'/7</small></section>'
   +'<button class="card" data-go="usage" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>App &amp; website usage</b><small style="color:#1A66FF;font-weight:700">See all ›</small></div>'+[['Entertainment',ent,g.ent,'#E07A12'],['Social media',soc,g.social,'#C2185B']].map(([n,v,lim,col])=>'<div class="stat"><span>'+n+'</span><small style="'+(v>lim?'color:#C62828;font-weight:700':'')+'">'+dur(v)+' of '+dur(lim)+'</small></div><div class="meter"><i style="width:'+Math.min(100,v/lim*100)+'%;background:'+col+'"></i></div>').join('')+(unl?'<small style="color:#8D6E00;font-weight:600">'+unl+(unl>1?' apps need':' app needs')+' a label</small>':'')+'</button>'
   +'<div class="btns"><button class="btn" data-go="set-goals">Set goals</button></div></main>'+tabs()};
 V.usage=()=>{const us=usageIn(TODAY,0,1440).sort((a,b)=>b.min-a.min);const tot={prod:0,ent:0,social:0,none:0};us.forEach(u=>{tot[(S.apps[u.app]||{}).cls||'none']+=u.min});const all=us.reduce((a,u)=>a+u.min,0)||1;
   return hdBack('App &amp; Website Usage')+'<main class="main"><section class="card"><h2 class="lbl">Today · '+dur(us.reduce((a,u)=>a+u.min,0))+'</h2><div class="stackbar">'+['prod','ent','social','none'].map(k=>'<i style="width:'+tot[k]/all*100+'%;background:'+(k==='none'?'#C5CCD8':CLS[k].c)+'"></i>').join('')+'</div><div class="legend" style="justify-content:flex-start">'+['prod','ent','social','none'].filter(k=>tot[k]).map(k=>'<span><i style="background:'+(k==='none'?'#C5CCD8':CLS[k].c)+'"></i>'+(k==='none'?'Not labeled':CLS[k].n)+' '+dur(tot[k])+'</span>').join('')+'</div></section>'
-  +'<div class="hint">'+ic.info+'<span>Label each app or website once. Entertainment and Social media count toward your limits; Productive counts toward focus.</span></div>'
+  +(S.settings.track&&S.settings.trackOut?'':'<div class="hint">'+ic.info+'<span>'+(S.settings.track?'Only tracking during focus sessions. ':S.settings.trackOut?'Only tracking outside focus sessions. ':'Tracking is off. ')+'<button type="button" class="linkbtn inl" data-go="account">Change in settings</button></span></div>')+'<div class="hint">'+ic.info+'<span>Label each app or website once. Entertainment and Social media count toward your limits; Productive counts toward focus.</span></div>'
   +us.map(u=>{const c=(S.apps[u.app]||{}).cls;return '<section class="card appcard"><div class="approw" style="border:0;padding:0">'+appIc(u.app)+'<div class="apn"><b>'+esc(u.app)+'</b><small>'+((S.apps[u.app]||{}).kind==='site'?'Website':'App')+' · '+dur(u.min)+' today'+(c?'':' · <span style="color:#8D6E00;font-weight:700">Needs a label</span>')+'</small></div></div><div class="seg">'+Object.keys(CLS).map(k=>'<button type="button" aria-pressed="'+(c===k)+'" data-a="setcls" data-v="'+k+'" data-app="'+esc(u.app)+'">'+CLS[k].n+'</button>').join('')+'</div></section>'}).join('')
   +'<div class="btns"><button class="btn text" data-a="back">Back</button></div></main>'};
 V['time-empty']=()=>{const g=S.goals;return hdTab('Time Management')+'<main class="main">'+'<section class="card" style="flex-direction:row;align-items:center;gap:12px"><div style="flex:1"><b style="font-size:20px;display:block">Let\'s set your goals</b><span style="color:#4F5A6D;font-size:14px">Pick how much focus time you want each day and where to draw the line on distractions. I\'ll track the rest.</span></div><img src="'+IMG.pup+'" alt="Momentum pup mascot" width="96" height="96"></section>'+'<section class="card"><h2 class="lbl">Suggested to start</h2><div class="stat"><b>Daily focus time</b><small>'+dur(g.focus)+'</small></div><div class="stat"><b>Weekly event completion</b><small>'+g.completion+'%</small></div><div class="stat"><b>Entertainment limit</b><small>'+dur(g.ent)+' a day</small></div><small style="color:#4F5A6D">You can change these any time.</small></section>'+'<section class="card"><div class="stat"><b>Productivity streak</b><span class="big2" style="color:#9AA3B2">0/7</span></div><div class="streak">'+['M','T','W','T','F','S','S'].map((d,i)=>'<span><i class="'+(i===6?'now':'')+'"></i>'+d+'</span>').join('')+'</div><small style="color:#4F5A6D">Your streak starts the first day you hit your goal.</small></section>'+'<div class="btns"><button class="btn" data-go="set-goals">Set your goals</button></div></main>'+tabs()};
@@ -597,38 +747,114 @@ V['set-goals']=()=>{const g=ui.g;const row=(t,s,inner)=>'<div class="tog"><div><
 const app=document.getElementById('app');
 let lastS='';
 S=S||sample();
+/* ---------- account: log in, sign up, settings ---------- */
+const okEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((e||'').trim());
+const errL=k=>ui.auth&&ui.auth.err&&ui.auth.err[k]?'<p class="ferr" id="err-'+k+'">'+ui.auth.err[k]+'</p>':'';
+const ainp=(id,k,label,type,ac,ph)=>{const a=ui.auth||{};const bad=a.err&&a.err[k];return '<div class="fld"><label class="lbl" for="'+id+'">'+label+'</label>'+(type==='password'?'<div class="pw"><input class="inp" id="'+id+'" type="'+(a.show?'text':'password')+'" value="'+esc(a[k]||'')+'" data-u="'+k+'" autocomplete="'+ac+'"'+(ph?' placeholder="'+ph+'"':'')+(bad?' aria-invalid="true" aria-describedby="err-'+k+'"':'')+'><button type="button" class="pwbtn" data-a="pwshow" aria-pressed="'+!!a.show+'">'+(a.show?'Hide':'Show')+'</button></div>':'<input class="inp" id="'+id+'" type="'+type+'" value="'+esc(a[k]||'')+'" data-u="'+k+'" autocomplete="'+ac+'"'+(ph?' placeholder="'+ph+'"':'')+(bad?' aria-invalid="true" aria-describedby="err-'+k+'"':'')+'>')+errL(k)+'</div>'};
+const authHd=(t,sub)=>'<header class="hd authHd"><img class="logo" src="'+IMG.logo+'" alt="Momentum"><img class="authPup" src="'+IMG.pup+'" alt="" width="96" height="96"><h1>'+t+'</h1><p>'+sub+'</p></header>';
+V.login=()=>authHd('Welcome back','Log in to keep your momentum going.')+'<main class="main pad">'
+  +ainp('a-email','email','Email','email','email','you@example.com')+ainp('a-pw','pw','Password','password','current-password')
+  +'<button type="button" class="linkbtn rt" data-a="toforgot">Forgot password?</button>'
+  +'<div class="btns" style="margin-top:0"><button class="btn" data-a="dologin">Log in</button></div>'
+  +'<div class="ordiv"><span>or</span></div>'
+  +'<div class="btns" style="margin-top:0"><button class="btn ghost" data-a="social" data-v="Apple">Continue with Apple</button><button class="btn ghost" data-a="social" data-v="Google">Continue with Google</button></div>'
+  +'<p class="authAlt">New to Momentum? <button type="button" class="linkbtn inl" data-a="tosignup">Create an account</button><br><button type="button" class="linkbtn inl" data-a="openswitch">Use a persona or guest account</button></p></main>';
+V.signup=()=>authHd('Create your account','Plan your events, focus, and see your progress.')+'<main class="main pad">'
+  +ainp('a-name','name','Name','text','name','e.g. Sam Taylor')+ainp('a-email','email','Email','email','email','you@example.com')+ainp('a-pw','pw','Password','password','new-password','At least 8 characters')
+  +'<div class="btns" style="margin-top:4px"><button class="btn" data-a="dosignup">Create account</button></div>'
+  +'<p class="authAlt">Already have an account? <button type="button" class="linkbtn inl" data-a="tologin">Log in</button></p></main>';
+V.forgot=()=>{const a=ui.auth||{};return authHd(a.sent?'Check your email':'Reset password',a.sent?'We sent a reset link to '+esc(a.email)+'.':'Enter your email and we\'ll send you a link to reset it.')+'<main class="main pad">'
+  +(a.sent?'<div class="hint">'+ic.info+'<span>The link expires in 30 minutes. Didn\'t get it? Check your spam folder or send it again.</span></div><div class="btns" style="margin-top:0"><button class="btn" data-a="tologin">Back to log in</button><button class="btn ghost" data-a="sendreset">Send again</button></div>'
+  :ainp('a-email','email','Email','email','email','you@example.com')+'<div class="btns" style="margin-top:4px"><button class="btn" data-a="sendreset">Send reset link</button><button class="btn text" data-a="tologin">Back to log in</button></div>')+'</main>'};
+const setTog=(t,sub,key,on)=>'<div class="tog setrow"><div><b>'+t+'</b><small>'+sub+'</small></div>'+sw(on,'settog" data-v="'+key,t)+'</div>';
+const navRow=(t,sub,attr)=>'<button type="button" class="setrow nav" '+attr+'><span><b>'+t+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+ic.next+'</button>';
+V.account=()=>{const u=S.user||{name:'',email:''},st=S.settings;return hdBack('Account')+'<main class="main pad">'
+  +(u.guest?'<section class="card acct"><span class="bigav guest" aria-hidden="true">'+ic.prof+'</span><div><b>Guest</b><small>Trying Momentum as a new user. Nothing is saved.</small></div></section><div class="btns" style="margin-top:0"><button class="btn" data-a="tosignup">Create an account</button><button class="btn ghost" data-a="openswitch">Switch account</button></div>'
+   :'<section class="card acct"><span class="bigav" style="background:'+pColor()+'" aria-hidden="true">'+esc(initials(u.name))+'</span><div><b>'+esc(u.name)+'</b><small>'+esc(u.email)+'</small>'+(PERS[S.pid]?'<small class="ptag">'+PERS[S.pid].tag+'</small>':'')+'</div><button type="button" class="btn ghost sm" data-go="edit-profile">Edit</button></section>')
+  +'<section class="card setgrp"><h2 class="lbl">Account</h2>'+navRow('Edit profile','Name and email','data-go="edit-profile"')+navRow('Change password','We\'ll email you a reset link','data-a="pwreset"')+navRow('Export my data','Events, focus sessions and app usage','data-a="export"')+'</section>'
+  +'<section class="card setgrp"><h2 class="lbl">Focus</h2><div class="setrow col"><b>Default focus session length</b>'+seg([[25,'25 min'],[50,'50 min'],[90,'90 min']],st.focusLen,'setlen')+'</div></section>'
+  +'<section class="card setgrp"><h2 class="lbl">Notifications</h2>'+setTog('Daily summary','Your focus and events, every evening at 8 PM','daily',st.daily)+setTog('Weekly report','A recap of your week, every Sunday','weekly',st.weekly)+'</section>'
+  +'<section class="card setgrp"><h2 class="lbl">Apps &amp; websites</h2>'+setTog('Track during focus sessions','Apps and websites you use while focus mode is on','track',st.track)+setTog('Track outside focus sessions','The rest of your day too, so Time shows your full screen time','trackOut',st.trackOut)+navRow('Label apps and websites','Productive, Entertainment or Social media','data-go="usage"')+'</section>'
+  +'<p class="setnote">Distraction reminders, event reminders and auto focus are set on each event, and in Set Goals on the Time tab.</p>'
+  +'<div class="btns">'+(u.guest?'':'<button class="btn ghost" data-a="openswitch">Switch account</button><button class="btn ghost" data-a="askout">Log out</button><button class="btn danger" data-a="askdel">Delete account</button>')+'<button class="btn text" data-a="back">Back</button></div></main>'};
+V['edit-profile']=()=>{const d=ui.pd;const e=ui.pdErr||{};return hdBack('Edit Profile')+'<main class="main pad">'
+  +'<div class="avwrap"><span class="bigav xl" style="background:'+pColor()+'" aria-hidden="true">'+esc(initials(d.name))+'</span></div>'
+  +'<div class="fld"><label class="lbl" for="p-name">Name</label><input class="inp" id="p-name" value="'+esc(d.name)+'" data-p="name" autocomplete="name"'+(e.name?' aria-invalid="true"':'')+'>'+(e.name?'<p class="ferr">'+e.name+'</p>':'')+'</div>'
+  +'<div class="fld"><label class="lbl" for="p-email">Email</label><input class="inp" id="p-email" type="email" value="'+esc(d.email)+'" data-p="email" autocomplete="email"'+(e.email?' aria-invalid="true"':'')+'>'+(e.email?'<p class="ferr">'+e.email+'</p>':'')+'</div>'
+  +'<div class="btns"><button class="btn" data-a="saveprof">Save changes</button><button class="btn text" data-a="back">Back</button></div></main>'};
+function acctConf(){const del=ui.aconf==='delete';return '<div class="scrim" data-a="aclose"></div><div class="cmodal" role="alertdialog" aria-modal="true" aria-labelledby="cm-h"><h2 id="cm-h" style="margin:0;font-size:21px;font-weight:800">'+(del?'Delete your account?':'Log out of Momentum?')+'</h2><p style="margin:0;color:#4F5A6D">'+(del?'This permanently removes your events, focus sessions, goals and app usage. This can\'t be undone.':'Your events and progress are saved to your account. Log back in anytime with '+esc(S.user?S.user.email:'your email')+'.')+'</p><div class="pair"><button class="btn ghost" data-a="aclose">Cancel</button><button class="btn'+(del?' dangerFill':'')+'" data-a="'+(del?'dodel':'doout')+'">'+(del?'Delete':'Log out')+'</button></div></div>'}
+function swSheet(){const cur=S.signedIn?S.pid:null;const row=(id,nm,av,l1,l2)=>'<button type="button" class="swrow" data-a="swto" data-v="'+id+'" aria-pressed="'+(cur===id)+'">'+av+'<span class="swt"><b>'+nm+'</b><small>'+l1+'</small>'+(l2?'<small class="q">'+l2+'</small>':'')+'</span>'+(cur===id?'<span class="swchk" aria-hidden="true">'+ic.check+'</span>':'')+'</button>';
+  return '<div class="scrim" data-a="swclose"></div><div class="sheet anim swsheet" role="dialog" aria-modal="true" aria-labelledby="sw-h"><div class="shHd"><span></span><b id="sw-h">Switch account</b><button class="btn text" style="width:auto;height:44px;color:#1A66FF" data-a="swclose">Done</button></div>'
+  +'<h3 class="lbl swh">Personas</h3><div class="swlist">'+Object.entries(PERS).map(([id,P])=>row(id,esc(P.name)+' <span class="ptag">'+P.tag+'</span>','<span class="bigav" style="background:'+P.color+'" aria-hidden="true">'+P.name[0]+'</span>',esc(P.sub)+' · '+P.age,'“'+esc(P.quote)+'”')).join('')+'</div>'
+  +'<h3 class="lbl swh">Try it fresh</h3><div class="swlist">'+row('guest','Guest','<span class="bigav guest" aria-hidden="true">'+ic.prof+'</span>','Starts as a brand-new user with no data','')+'</div>'
+  +(S.signedIn&&!S.user.guest?'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-a="swsettings">Account &amp; settings</button></div>':'')+'</div>'}
+function switchTo(id){if(S.pid&&S.pid!=='guest'&&S.signedIn)PS[S.pid]=S;S=id!=='guest'&&PS[id]?PS[id]:sample(id);S.signedIn=true;S.focus=null;
+  ui={...ui,sw:false,aconf:null,sheet:null,ym:null,wcal:false,confirm:null,rep:null,dcal:false,skipEv:{},logOpen:{},month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w'};draft=null;
+  nav=[{s:'progress'}];toast(id==='guest'?'Now using a guest account. Everything starts fresh.':'Now signed in as '+S.user.name+'.');render()}
+function signIn(user,msg){S.signedIn=true;S.user=user;ui.auth={};nav=[{s:'progress'}];if(INIT.progress)INIT.progress({});toast(msg);render()}
 function render(){let c=cur();if(c.s==='progress-empty'&&!isNew())c.s='progress';else if(c.s==='progress'&&isNew()&&nav.length===1)c.s='progress-empty';
-  if(c.s==='time-empty'&&!isNew())c.s='time';else if(c.s==='time'&&isNew()&&nav.length===1)c.s='time-empty';const scr=V[c.s]||V.events;app.innerHTML=scr()+(ui.sheet?sheet():'')+(ui.rep&&draft?repSheet():'')+(ui.confirm&&draft?confirmBox():'')+(toastMsg?'<div class="toast" role="status">'+esc(toastMsg)+'</div>':'');{const m=app.querySelector('.main');if(m&&c.s!==lastS)m.scrollTop=0;lastS=c.s}app.querySelectorAll('.wheel').forEach(w=>{w.scrollTop=ui.sheet.sel[+w.dataset.col]*40});try{history.replaceState(null,'','#'+c.s)}catch(e){}ui.repAnim=false;syncJump()}
-function syncJump(){document.querySelectorAll('#jump button').forEach(b=>b.classList.toggle('on',b.dataset.j===cur().s))}
-const JUMP=[['events','Events'],['add-event','Add Event'],['new-category','New Category'],['event-log','Event Log'],['edit-entry','Focus session'],['edit-event','Edit Event'],['delete-event','Delete'],['focus-start','Focus start'],['focus','Focus session running'],['focus-event','Event focus (auto)'],['notification','Notification'],['nudge','Distraction reminder'],['progress','Progress'],['progress-empty','First day'],['reports-day','Reports day'],['reports-week','Reports week'],['growth','Growth'],['time','Time'],['time-empty','Time (new user)'],['usage','App usage'],['set-goals','Set Goals']];
+  if(c.s==='time-empty'&&!isNew())c.s='time';else if(c.s==='time'&&isNew()&&nav.length===1)c.s='time-empty';const scr=V[c.s]||V.events;app.innerHTML=scr()+(ui.sheet?sheet():'')+(ui.rep&&draft?repSheet():'')+(ui.confirm&&draft?confirmBox():'')+(ui.aconf?acctConf():'')+(ui.sw?swSheet():'')+(ui.more?moreSheet():'')+(ui.delcat?catConf():'')+(toastMsg?'<div class="toast" role="status">'+esc(toastMsg)+'</div>':'');{const m=app.querySelector('.main');if(m&&c.s!==lastS)m.scrollTop=0;lastS=c.s}{const hb=app.querySelector('.hdBk');if(hb){const m=app.querySelector('.main');const low=[...app.querySelectorAll('.main [data-a=back]')];let need=false;if(m&&m.scrollHeight>m.clientHeight+2){const mr=m.getBoundingClientRect();need=!low.some(x=>{const r=x.getBoundingClientRect();return r.bottom<=mr.bottom&&r.top>=mr.top})}hb.hidden=!need;hb.nextElementSibling.hidden=need}}app.querySelectorAll('.wheel').forEach(w=>{w.scrollTop=ui.sheet.sel[+w.dataset.col]*40});try{history.replaceState(null,'','#'+c.s)}catch(e){}ui.repAnim=false;syncJump()}
+function syncJump(){const r=document.getElementById('consr');if(r&&S.stats&&document.activeElement!==r){r.value=S.stats.cons;document.getElementById('consv').textContent=S.stats.cons+'%'}document.querySelectorAll('#jump button').forEach(b=>b.classList.toggle('on',b.dataset.j===cur().s))}
+const JUMP=[['progress','Progress'],['events','Events'],['add-event','Add Event'],['new-category','New Category'],['event-log','Event Log'],['edit-entry','Focus session'],['event','Event details'],['edit-event','Edit Event'],['delete-event','Delete'],['focus-start','Focus start'],['focus','Focus session running'],['focus-event','Event focus (auto)'],['notification','Notification'],['nudge','Distraction reminder'],['progress-empty','First day'],['reports-day','Reports day'],['reports-week','Reports week'],['growth','Growth'],['time','Time'],['time-empty','Time (new user)'],['usage','App usage'],['set-goals','Set Goals'],['login','Log in'],['signup','Sign up'],['forgot','Forgot password'],['account','Account & settings'],['edit-profile','Edit profile'],['switch','Switch account']];
 document.getElementById('jump').innerHTML=JUMP.map(([k,l])=>'<button data-j="'+k+'">'+l+'</button>').join('');
-function jump(s){if(s==='notification'){if(!S.focus){INIT['focus-start']({});startFocus()}S.focus.drift=true;nav=[{s:'focus'},{s:'notification'}];render();return}const g=group[s];const root=g==='focus'?'focus-start':g==='progress'?'progress':g;nav=[{s:root}];if(INIT[root])INIT[root]({});
+function jump(s){ui.aconf=null;if(s==='switch'){nav=[{s:'progress'}];ui.sw=true;render();return}if(group[s]==='auth'){S.signedIn=false;INIT[s]({});ui.auth.email=s==='forgot'?'':ui.auth.email;nav=[{s}];render();return}if(group[s]==='account'){S.signedIn=true;if(!S.user||S.user.guest){S=sample('sally')}nav=[{s:'progress'},{s:'account'}];if(s==='edit-profile'){INIT['edit-profile']({});nav.push({s})}render();return}if(s==='notification'){if(!S.focus){INIT['focus-start']({});startFocus()}S.focus.drift=true;nav=[{s:'focus'},{s:'notification'}];render();return}const g=group[s];const root=g==='focus'?'focus-start':g==='progress'?'progress':g;nav=[{s:root}];if(INIT[root])INIT[root]({});
   if(s==='focus'){if(!S.focus||S.focus.auto){S.focus=null;INIT['focus-start']({});Object.assign(ui.fs,{name:'Budget notes',cat:'work',len:50});startFocus()}nav=[{s:'focus'}]}
   if(s==='focus-event'){const e=S.events.find(x=>x.id==='da');autoFocus(e,35);nav=[{s:'focus'}];render();return}
+  if(s==='event'){const e=S.events.find(x=>x.id==='tm')||S.events[0];if(!e){toast('Add an event first');render();return}nav.push({s:'events'});go('event',{id:e.id});return}
   if(s==='edit-event'||s==='delete-event'){const e=S.events.find(x=>x.id==='tm')||S.events.find(x=>x.repeat!=='none')||S.events[0];if(!e){toast('Add an event first');render();return}nav.push({s:'event-log'});go('edit-event',{id:e.id});if(s==='delete-event'){ui.del='one';go('delete-event')}return}
   if(s==='edit-entry'){const l=S.logs[0];if(!l){toast('No focus sessions yet. Start one from the Focus tab.');render();return}nav.push({s:'event-log'});go('edit-entry',l?{id:l.id}:{});return}
   if(s==='new-category'){go('add-event');go('new-category');return}
   if(s==='event-log'||s==='add-event'){go(s);return}
   if(s===root||s==='focus'){render();return}
-  if(s==='progress-empty'||s==='time-empty'){S.events=[];S.logs=[];S.focus=null;S.goalsSet=false;nav=[{s}];toast('Showing a brand-new account. Use Reset sample data to bring it back.');render();return}
+  if(s==='progress-empty'||s==='time-empty'){switchTo('guest');nav=[{s}];render();return}
   go(s)}
 
 /* ---------- actions ---------- */
 function readForm(){app.querySelectorAll('[data-k]:not([data-k=start]):not([data-k=end]):not([data-k=date])').forEach(el=>{const k=el.dataset.k;if(!draft)return;draft[k]=k==='start'||k==='end'?fromIn(el.value):el.value})}
 function startFocus(){const f=ui.fs;S.focus={name:f.name.trim()||'Focus session',cat:f.cat,len:f.len,remind:f.remind,t0:Date.now(),acc:0,paused:false,ev:f.from}}
-function evFocusNow(){const n=nowMin();return evOn(TODAY).find(e=>e.focus&&e.start<=n&&n<e.end&&!ui.skipEv[e.id])}
+function evFocusNow(){if(!S.settings.autoFocus||!S.signedIn)return;const n=nowMin();return evOn(TODAY).find(e=>e.focus&&e.start<=n&&n<e.end&&!ui.skipEv[e.id])}
 function autoFocus(e,mins){S.focus={name:e.name,cat:e.cat,len:e.end-e.start,remind:e.remind!==false,t0:Date.now()-mins*60000,acc:0,paused:false,ev:e.id,auto:true}}
 function endEvFocus(early){const f=S.focus;ui.skipEv[f.ev]=1;S.focus=null;ui.logDate=TODAY;INIT['focus-start']({});if(group[cur().s]==='focus')nav=[{s:'focus-start'}];toast(early?'Focus ended early for “'+f.name+'”. The event stays on your calendar.':'“'+f.name+'” ended, so focus mode is off. Open the event to see what you used.')}
 function saveFocus(){const f=S.focus;const mins=Math.max(1,Math.round(elapsed()/60));const end=Math.max(nowMin(),mins),start=end-mins;S.logs.push({id:nid(),date:TODAY,start,end,name:f.name,cat:f.cat,kind:'focus',note:''});if(f.drift)S.usage.push({app:'YouTube',date:TODAY,start:Math.max(start,end-15),end});S.focus=null;return mins}
 const A={
   back:()=>back(),
-  profile:()=>{toast('Profile isn\'t part of the V4 wireframe yet.');render()},
+  profile:()=>{if(S.signedIn){ui.sw=true;render();return}else{INIT.login({});nav=[{s:'login'}];render()}},
+  openswitch:()=>{ui.sw=true;render()},swclose:()=>{ui.sw=false;render()},swto:v=>switchTo(v),swsettings:()=>{ui.sw=false;if(cur().s==='account'){render();return}go('account')},
+  catmore:(v,b)=>{const shown=[...b.closest('.chips').querySelectorAll('.chip[data-v]')].map(x=>x.dataset.v);const sel=(b.closest('.chips').querySelector('.chip[aria-pressed=true]')||{}).dataset;
+    if(v==='dcat')readForm();if(v==='fscat')ui.fs.name=document.getElementById('fs-name').value;ui.more={act:v,sel:sel&&sel.v,rest:catOrder().filter(c=>!shown.includes(c.id))};render()},
+  catedit:v=>{if(draft&&group[cur().s]==='events')readForm();if(cur().s==='focus-start')ui.fs.name=document.getElementById('fs-name').value;go('new-category',{edit:v})},
+  delcatask:()=>{ui.nc.name=document.getElementById('nc-name').value;ui.delcat=true;render()},delcatno:()=>{ui.delcat=false;render()},
+  delcatok:()=>{const id=ui.nc.edit,c=cat(id),fb=catFallback(id);S.events.forEach(e=>{if(e.cat===id)e.cat=fb});S.logs.forEach(l=>{if(l.cat===id)l.cat=fb});S.cats=S.cats.filter(x=>x.id!==id);S.recent=(S.recent||[]).filter(x=>x!==id);
+    if(draft&&draft.cat===id)draft.cat=fb;if(ui.fs&&ui.fs.cat===id)ui.fs.cat=fb;if(S.focus&&S.focus.cat===id)S.focus.cat=fb;ui.delcat=false;toast('“'+c.name+'” deleted.');back()},
+  moreclose:()=>{ui.more=null;render()},
+  morepick:v=>{const act=ui.more.act;ui.more=null;useCat(v);A[act](v)},
+  morenew:()=>{ui.more=null;A.newcat()},
+  pwshow:()=>{ui.auth.show=!ui.auth.show;render();const el=document.getElementById('a-pw');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}},
+  toforgot:()=>{INIT.forgot({});nav=[{s:'forgot'}];render()},
+  tosignup:()=>{INIT.signup({});nav=[{s:'signup'}];render()},
+  tologin:()=>{INIT.login({});nav=[{s:'login'}];render()},
+  dologin:()=>{const a=ui.auth,err={};if(!okEmail(a.email))err.email=a.email?'Enter an email like you@example.com.':'Enter your email.';if(!a.pw)err.pw='Enter your password.';if(Object.keys(err).length){a.err=err;render();const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}
+    const em=a.email.trim();const pm=Object.keys(PERS).find(k=>PERS[k].email===em.toLowerCase());if(pm){switchTo(pm);toast('Welcome back, '+PERS[pm].name+'.');render();return}const nm=S.user&&S.user.email===em?S.user.name:em.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());signIn({name:nm,email:em},'Welcome back, '+nm.split(' ')[0]+'.')},
+  social:v=>{switchTo(S.pid&&S.pid!=='guest'?S.pid:'sally');toast('Signed in with '+v+' as '+S.user.name+'.');render()},
+  dosignup:()=>{const a=ui.auth,err={};if(!(a.name||'').trim())err.name='Enter your name.';if(!okEmail(a.email))err.email=a.email?'Enter an email like you@example.com.':'Enter your email.';if((a.pw||'').length<8)err.pw='Use at least 8 characters.';if(Object.keys(err).length){a.err=err;render();const f=document.querySelector('[aria-invalid=true]');if(f)f.focus();return}
+    S.events=[];S.logs=[];S.usage=[];S.focus=null;S.goalsSet=false;signIn({name:a.name.trim(),email:a.email.trim()},'Account created. Start by setting your goals.')},
+  sendreset:()=>{const a=ui.auth;if(!okEmail(a.email)){a.err={email:a.email?'Enter an email like you@example.com.':'Enter your email.'};render();return}a.err=null;if(a.sent)toast('Sent again.');a.sent=true;render()},
+  settog:v=>{if(v==='remind')S.goals.remind=!S.goals.remind;else S.settings[v]=!S.settings[v];render()},
+  setlen:v=>{S.settings.focusLen=Number(v);render()},
+  pwreset:()=>{toast('We sent a password reset link to '+S.user.email+'.');render()},
+  export:()=>{toast('Your data export is on its way to '+S.user.email+'.');render()},
+  askout:()=>{ui.aconf='logout';render()},askdel:()=>{ui.aconf='delete';render()},aclose:()=>{ui.aconf=null;render()},
+  doout:()=>{ui.aconf=null;const em=S.user?S.user.email:'';S.signedIn=false;S.focus=null;ui.auth={email:em};nav=[{s:'login'}];toast('Logged out.');render()},
+  dodel:()=>{ui.aconf=null;delete PS[S.pid];S.signedIn=false;S.user=null;S.focus=null;S.events=[];S.logs=[];S.usage=[];S.goalsSet=false;ui.auth={};nav=[{s:'login'}];toast('Your account was deleted.');render()},
+  saveprof:()=>{const d=ui.pd,e={};if(!d.name.trim())e.name='Enter your name.';if(!okEmail(d.email))e.email='Enter an email like you@example.com.';if(Object.keys(e).length){ui.pdErr=e;render();return}S.user={name:d.name.trim(),email:d.email.trim()};toast('Profile updated.');back()},
   month:v=>{const[y,m]=ui.month.split('-').map(Number);const d=new Date(y,m-1+Number(v),1);ui.month=iso(d).slice(0,7);render()},
   pick:v=>{ui.sel=v;if(v.slice(0,7)!==ui.month)ui.month=v.slice(0,7);render()},
-  openev:v=>go('edit-event',{id:v}),
+  openev:v=>go('event',{id:v}),
+  editev:v=>go('edit-event',{id:v}),
   openlog:()=>{ui.logDate=ui.sel<=TODAY?ui.sel:TODAY;go('event-log')},
   openlogrep:()=>{ui.logDate=ui.repDate;go('event-log')},
   dcat:v=>{readForm();draft.cat=v;render()},
+  drem:v=>{readForm();const r=remOf(draft).slice();const i=r.indexOf(v);if(i>=0)r.splice(i,1);else r.push(v);draft.rem=REM.map(x=>x[0]).filter(k=>r.includes(k));render()},
   drep:v=>{readForm();if(v==='custom'){openRep();return}draft.repeat=v;render()},
   rclose:()=>{ui.rep=null;render()},
   rdone:()=>{draft.repeat='custom';draft.custom={...ui.rep,days:[...ui.rep.days]};ui.rep=null;render()},
@@ -652,10 +878,10 @@ const A={
   cok:()=>{const c=ui.confirm;ui.confirm=null;if(c.type==='add'){const r=applyRepeat();toast('“'+draft.name+'” now repeats. '+r.added+' more events added.')}else if(c.type==='rep'){const r=applyRepeat();toast(draft.repeat==='none'?'Stopped repeating.'+(r.removed?' '+r.removed+' upcoming removed.':''):'Repeat updated. '+r.added+' upcoming events follow the new pattern.')}else{const n=saveScope(c.scope);toast(c.scope==='future'?'Saved to this and '+n+' future events.':'Saved to this event only.')}back()},
   delopt:v=>{ui.del=v;render()},
   delev:()=>{const e=draft;let n=1;if(e.series&&ui.del==='future'){const same=S.events.filter(x=>x.series===e.series&&x.date>=e.date);n=same.length;S.events=S.events.filter(x=>!same.includes(x))}else S.events=S.events.filter(x=>x.id!==e.id);
-    toast(n>1?n+' events deleted. Logged time stays in your reports.':'Event deleted. Logged time stays in your reports.');back(2)},
+    toast(n>1?n+' events deleted. Logged time stays in your reports.':'Event deleted. Logged time stays in your reports.');back(nav.length>3&&nav[nav.length-3].s==='event'?3:2)},
   ncol:v=>{ui.nc.name=document.getElementById('nc-name').value;ui.nc.color=v;render()},
   nprod:()=>{ui.nc.name=document.getElementById('nc-name').value;ui.nc.prod=!ui.nc.prod;render()},
-  savecat:()=>{const n=document.getElementById('nc-name').value.trim();if(!n){toast('Name the category first.');render();return}const c={id:nid(),name:n,color:ui.nc.color,prod:ui.nc.prod};S.cats.push(c);
+  savecat:()=>{const n=document.getElementById('nc-name').value.trim();if(!n){toast('Name the category first.');render();return}if(ui.nc.edit){const c=cat(ui.nc.edit);Object.assign(c,{name:n,color:ui.nc.color,prod:ui.nc.prod});toast('“'+n+'” updated.');back();return}const c={id:nid(),name:n,color:ui.nc.color,prod:ui.nc.prod,custom:true};S.cats.push(c);useCat(c.id);
     const prev=nav[nav.length-2]?.s;if(prev==='focus-start')ui.fs.cat=c.id;else if(prev==='focus'&&S.focus)S.focus.cat=c.id;else if(draft)draft.cat=c.id;toast('“'+n+'” category added.');back()},
   ymopen:v=>{ui.ym={which:v,year:+calGet(v).slice(0,4)};render();const b=app.querySelector('.ymv .ym.sel,.ymv .ym');if(b)b.focus()},
   ymclose:()=>{const w=ui.ym.which;ui.ym=null;render();const b=app.querySelector('[data-a=ymopen][data-v='+w+']');if(b)b.focus()},
@@ -668,7 +894,7 @@ const A={
   logweek:v=>{if(ui.wcal)ui.wcalMonth=addDays(ui.logDate,7*Number(v)).slice(0,7);ui.logDate=addDays(ui.logDate,7*Number(v));render()},
   logtoggle:(v,el)=>{const o=!ui.logOpen[v];ui.logOpen[v]=o;el.setAttribute('aria-expanded',o);const c=document.getElementById('d-'+v);if(c){c.dataset.open=o;if(o)c.removeAttribute('inert');else c.setAttribute('inert','')}},
   editlog:v=>go('edit-entry',{id:v}),
-  openitem:v=>{const [t,id]=v.split(':');if(t==='e')go('edit-event',{id});else go('edit-entry',{id})},
+  openitem:v=>{const [t,id]=v.split(':');if(t==='e')go('event',{id});else go('edit-entry',{id})},
   clscycle:(v,el)=>{const a=el.dataset.app;const o=['prod','ent','social'];const c=S.apps[a].cls;S.apps[a].cls=o[(o.indexOf(c)+1)%3];if(draft)readForm();render()},
   setcls:(v,el)=>{S.apps[el.dataset.app].cls=v;render()},
   addmissed:v=>go('add-event',{date:v||TODAY}),
@@ -682,7 +908,7 @@ const A={
   fsrem:()=>{ui.fs.name=document.getElementById('fs-name').value;ui.fs.remind=!ui.fs.remind;render()},
   startfocus:()=>{ui.fs.name=document.getElementById('fs-name').value;startFocus();nav=[{s:'focus'}];toast('Focus started. Logging as '+cat(S.focus.cat).name+'.');render()},
   pause:()=>{const f=S.focus;if(f.paused){f.t0=Date.now();f.paused=false}else{f.acc=elapsed();f.paused=true}render()},
-  fcat:v=>{S.focus.cat=v;toast('Now logging as '+cat(v).name+'.');render()},
+  fcat:v=>{useCat(v);S.focus.cat=v;toast('Now logging as '+cat(v).name+'.');render()},
   stopfocus:()=>{if(S.focus&&S.focus.auto){endEvFocus(true);render();return}const m=saveFocus();ui.logDate=TODAY;nav=[{s:'focus-start'}];INIT['focus-start']({});toast('Focus session saved: '+dur(m)+'. It\'s in your Event Log.');go('event-log')},
   refocus:()=>{nav=[{s:S.focus?'focus':'focus-start'}];if(!S.focus)INIT['focus-start']({});toast('Back on track. Nice.');render()},
   snooze:()=>{nav=[{s:S.focus?'focus':'focus-start'}];if(!S.focus)INIT['focus-start']({});toast('Okay, I\'ll check again in 5 minutes.');render()},
@@ -706,19 +932,24 @@ const A={
   gchk:()=>{ui.g.checkin=!ui.g.checkin;render()},
   savegoals:()=>{const c=Math.round(Number(ui.g.completion));if(!(c>=1&&c<=100)){toast('Weekly completion needs to be between 1 and 100%.');render();return}ui.g.completion=c;S.goals={...ui.g};S.goalsSet=true;toast('Goals saved.');back()}
 };
+['addev','saveev','savelog'].forEach(k=>{const o=A[k];A[k]=(...a)=>{if(draft){readForm();useCat(draft.cat)}return o(...a)}});{const o=A.startfocus;A.startfocus=(...a)=>{useCat(ui.fs.cat);return o(...a)}}
+
 app.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!app.contains(t)||t.disabled)return;
   if(t.dataset.tab)return tab(t.dataset.tab);
   if(t.dataset.go){if(t.dataset.go==='delete-event'){readForm();ui.del='one'}return go(t.dataset.go)}
   const a=t.dataset.a;if(a&&A[a]){e.preventDefault();A[a](t.dataset.v,t)}});
-app.addEventListener('input',e=>{const el=e.target;if(el.dataset.g&&ui.g)ui.g[el.dataset.g]=el.value;
+app.addEventListener('input',e=>{const el=e.target;if(el.dataset.u&&ui.auth){ui.auth[el.dataset.u]=el.value}if(el.dataset.p&&ui.pd){ui.pd[el.dataset.p]=el.value;if(el.dataset.p==='name'){const av=document.querySelector('.bigav.xl');if(av)av.textContent=initials(el.value)}}if(el.dataset.g&&ui.g)ui.g[el.dataset.g]=el.value;
   if(el.dataset.nc==='name'){ui.nc.name=el.value;const n=document.getElementById('ncname');if(n)n.textContent=el.value||'Gym'}
   if(el.dataset.k&&draft){readForm();const h=document.getElementById('durhint');if(h)h.textContent=(draft.kind==='tracked'?'Tracked automatically':'Added by you')+' · '+dur(Math.max(0,draft.end-draft.start))+'. Reports and goals update when you save.'}});
+app.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset||!e.target.dataset.u)return;const s=cur().s;const act={login:'dologin',signup:'dosignup',forgot:'sendreset'}[s];if(act){e.preventDefault();A[act]()}});
+document.getElementById('consr').addEventListener('input',e=>{const v=+e.target.value;S.stats.cons=v;S.stats.days=Math.round(v*7/100);document.getElementById('consv').textContent=v+'%';if(cur().s!=='progress'&&cur().s!=='growth'){nav=[{s:'progress'}]}render()});
 document.querySelector('.rail').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.j)return jump(b.dataset.j);
   const d=b.dataset.demo;
   if(d==='drift'){if(!S.focus){INIT['focus-start']({});startFocus()}S.focus.drift=true;nav=[{s:'focus'},{s:'notification'}];render()}
-  if(d==='newuser'){S.events=[];S.logs=[];S.focus=null;S.goalsSet=false;nav=[{s:'progress-empty'}];toast('Showing a brand-new account.');render()}
-  if(d==='reset'){S=sample();ui={...ui,month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0};nav=[{s:'events'}];toast('Sample data restored.');render()}});
+  if(d==='newuser')switchTo('guest');
+  if(d==='switch'){ui.sw=true;render()}
+  if(d==='reset'){const pid=S.pid||'sally';delete PS[pid];S=sample(pid);ui.aconf=null;ui={...ui,month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0};nav=[{s:'progress'}];toast(pid==='guest'?'Guest account reset.':S.user.name+'\'s sample data restored.');render()}});
 
 app.addEventListener('click',e=>{const it=e.target.closest('.wi');if(!it)return;const w=it.parentNode;setSel(w,+it.dataset.i,true)});
 function setSel(w,i,scroll){const n=w.children.length;i=Math.max(0,Math.min(n-1,i));const ci=+w.dataset.col;if(!ui.sheet)return;ui.sheet.sel[ci]=i;
