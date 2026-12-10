@@ -21,6 +21,7 @@ Open [`prototype/index.html`](prototype/index.html).
 - **A/B test.** Each visitor is randomly shown Version A or Version B, and keeps the same version when they come back (saved in the browser's localStorage). Preview either one by adding `?variant=a` or `?variant=b` to the URL; a preview doesn't change the saved assignment. The version is sent to Microsoft Clarity as `clarity("set", "variant", "A" | "B")`, and previews also set `variant_preview` to `true` so they can be filtered out. The only difference between the versions is how you add an event:
   - **Version A:** the Add Event button next to Event log on the Events screen.
   - **Version B:** a floating **+** button at the bottom right, just above the tab bar, on the Progress and Events screens. It stays in place as the page scrolls.
+  - **Success metric:** when someone saves a new event, the page sends `clarity("event", "completed")` and `clarity("set", "time_to_complete", bucket)`, where the bucket is `0-10s`, `10-30s`, `30-60s` or `60s+`, timed from opening Add Event (either button) to saving.
 - The page loads the Inter font from Google Fonts and falls back to a system font when offline.
 - Every change since the prototype was built from Wireframe V4 is listed in [`prototype/CHANGELOG.md`](prototype/CHANGELOG.md).
 - Before, after and side-by-side screenshots for each change are in [`prototype/changes/`](prototype/changes/), one numbered folder per change.
