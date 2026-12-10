@@ -11,6 +11,19 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zqmdcryrxq");
 </script>
+<script>
+/* A/B test. Each visitor gets Version A or B at random and keeps it on return (localStorage).
+   Preview either one with ?variant=a or ?variant=b; a preview doesn't change the saved assignment. */
+(function(){
+  var KEY="momentum_ab_variant",v=null,preview=false,saved=null;
+  try{var q=new URLSearchParams(location.search).get("variant");if(q&&/^[ab]$/i.test(q)){v=q.toUpperCase();preview=true}}catch(e){}
+  try{saved=localStorage.getItem(KEY)}catch(e){}
+  if(!v){v=(saved==="A"||saved==="B")?saved:(Math.random()<.5?"A":"B");try{localStorage.setItem(KEY,v)}catch(e){}}
+  window.AB_VARIANT=v;document.documentElement.setAttribute("data-variant",v);
+  window.clarity("set","variant",v);
+  if(preview)window.clarity("set","variant_preview","true");
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -195,6 +208,12 @@ small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;colum
 .bars small{font-size:12px;font-weight:700;color:#4F5A6D}
 .cmp{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:baseline;font-size:14px}
 .cmp b{font-size:15px}.cmp small{color:#4F5A6D}.cmp .up{color:#1F8A5B;font-weight:700;font-size:13px;text-align:right}
+.fab{position:absolute;right:18px;bottom:94px;width:58px;height:58px;border-radius:50%;border:0;background:#1A66FF;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:4;box-shadow:0 8px 20px rgba(26,102,255,.35),0 2px 6px rgba(10,26,61,.2)}.fab svg{width:28px;height:28px}.fab:active{transform:scale(.95)}
+.app:has(.fab) .main{padding-bottom:88px}
+/* Progress: roomier cards now that the Growth/Reports buttons are gone; the page scrolls */
+.prog{gap:16px}.prog>.card{padding:18px;gap:12px}.prog .evRow{min-height:54px}.prog .consRing{width:124px;height:124px}.prog .mood{width:112px;height:112px}.prog .mood.bone{width:136px;height:auto}.prog .hint{padding:14px 16px;font-size:14px}.prog .abDrop{padding:0}.prog .abDrop .accHd{min-height:64px}
+.abDrop{padding:0;gap:0;overflow:hidden;flex:none}.abDrop .accHd{min-height:58px}.abDrop .accT{flex-direction:column;align-items:flex-start;gap:0}.abDrop .accT small{font-weight:600;color:#4F5A6D;font-size:13px}.abDrop .coll>div>*{margin-top:0}.abBody{display:flex;flex-direction:column;gap:10px;padding:2px 14px 14px}
+.abStk{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#E1E5EC;margin:0 14px 14px}.abStk i{display:block;height:100%}.abDrop:has([aria-expanded=true]) .abStk{display:none}
 .toast{position:absolute;left:16px;right:16px;bottom:92px;background:#0A1A3D;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;z-index:5;animation:tin .2s ease-out}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.toast{animation:none}.sw,.sw::after{transition:none}}
@@ -418,7 +437,7 @@ function sample(pid='sally'){
 const PS={};
 function mergeWeek(P){const st={...P.stats,week:{...P.stats.week}};if(!P.cats[2]){const fold=P.cats[3]?'pers':'work';st.week[fold]=st.week[fold].map((v,i)=>v+st.week.ent[i]);delete st.week.ent}return st}
 let S;
-let nav=[{s:'progress'}];let draft=null;let ui={skipEv:{},logOpen:{},month:TODAY.slice(0,7),sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w',del:'one'};let toastMsg='';let toastT;
+let nav=[{s:'progress'}];let draft=null;let ui={skipEv:{},logOpen:{},month:TODAY.slice(0,7),sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w',del:'one',ab:{}};let toastMsg='';let toastT;
 
 /* ---------- helpers ---------- */
 const cat=id=>S.cats.find(c=>c.id===id)||{name:'Other',color:'#9AA3B2'};
@@ -505,7 +524,9 @@ const pColor=()=>S.pid&&PERS[S.pid]?PERS[S.pid].color:'#1A66FF';
 const profBtn=()=>S.signedIn&&S.user&&!S.user.guest?'<button class="ib prof ini" style="background:'+pColor()+'" data-a="profile" aria-label="Switch account. Signed in as '+esc(S.user.name)+'">'+esc(initials(S.user.name))+'</button>':'<button class="ib prof" data-a="profile" aria-label="'+(S.signedIn?'Switch account. Using a guest account':'Log in')+'">'+ic.prof+'</button>';
 const hdTab=t=>'<header class="hd"><div class="hdRow"><img class="logo" src="'+IMG.logo+'" alt="Momentum">'+profBtn()+'</div><h1>'+t+'</h1></header>';
 const hdBack=t=>'<header class="hd"><div class="hdRow"><button type="button" class="hdBk" data-a="back" aria-label="Back" hidden>'+ic.back+'<span>Back</span></button><span class="hdBkSp" style="width:44px"></span>'+profBtn()+'</div><h1>'+t+'</h1></header>';
-function tabs(){const g=group[cur().s];return '<nav class="tabs" aria-label="Main">'+[['progress','Progress',ic.tProg],['events','Events',ic.tEvents],['focus','Focus',ic.tFocus],['time','Time',ic.tTime]].map(([k,n,i])=>'<button class="tab'+(g===k?' on':'')+'" data-tab="'+k+'"'+(g===k?' aria-current="page"':'')+'><span>'+i+'</span><span>'+n+'</span></button>').join('')+'</nav>'}
+/* Version B: floating + for Add Event, only on Progress (home) and Events */
+function fab(){const s=cur().s;return window.AB_VARIANT==='B'&&(s==='progress'||s==='events')?'<button class="fab" data-go="add-event" aria-label="Add event">'+ic.plus+'</button>':''}
+function tabs(){const g=group[cur().s];return fab()+'<nav class="tabs" aria-label="Main">'+[['progress','Progress',ic.tProg],['events','Events',ic.tEvents],['focus','Focus',ic.tFocus],['time','Time',ic.tTime]].map(([k,n,i])=>'<button class="tab'+(g===k?' on':'')+'" data-tab="'+k+'"'+(g===k?' aria-current="page"':'')+'><span>'+i+'</span><span>'+n+'</span></button>').join('')+'</nav>'}
 const catOrder=()=>{const ids=S.cats.map(c=>c.id);const r=(S.recent||[]).filter(id=>ids.includes(id));return r.concat(ids.filter(id=>!r.includes(id))).map(id=>cat(id))};
 function useCat(id){if(!id||!S.cats.some(c=>c.id===id))return;S.recent=[id].concat((S.recent||catOrder().map(c=>c.id)).filter(x=>x!==id))}
 const CAT_ICON={work:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',fitness:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',personal:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/>'};
@@ -540,7 +561,7 @@ V.events=()=>{
   const list=evOn(ui.sel);
   return hdTab('Events')+'<main class="main"><section class="cal">'+ymOverlay('main')+'<div class="calHd"><button class="ib" data-a="month" data-v="-1" aria-label="Previous month">'+ic.prev+'</button>'+calTitle('main',first)+'<button class="ib" data-a="month" data-v="1" aria-label="Next month">'+ic.next+'</button></div><div class="grid7">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<span class="dow">'+d+'</span>').join('')+'</div><div class="grid7">'+cells+'</div><div class="legend">'+S.cats.map(c=>'<span><i style="background:'+c.color+'"></i>'+esc(c.name)+'</span>').join('')+'</div></section>'
   +'<section class="card daycard"><h2 class="lbl">'+(ui.sel===TODAY?'Today · ':'')+dLabel(ui.sel)+(list.length?' · '+list.length+(list.length>1?' events':' event'):'')+'</h2>'+(list.length?'<div class="dlist" tabindex="0" aria-label="Events on this day">'+list.map(e=>'<button class="evRow" data-a="openev" data-v="'+e.id+'"><span class="bar" style="background:'+cat(e.cat).color+'"></span><span class="t">'+fmtT(e.start)+'</span><span class="n">'+esc(e.name)+'</span><span class="c">'+esc(cat(e.cat).name)+'</span></button>').join('')+'</div>':'<p class="empty">Nothing planned. Tap Add Event to plan this day.</p>')+'</section>'
-  +'<div class="pair" style="margin-top:auto"><button class="btn" data-go="add-event">Add Event</button><button class="btn ghost" data-a="openlog">Event log</button></div></main>'+tabs()};
+  +(window.AB_VARIANT==='B'?'<button class="btn ghost" data-a="openlog" style="flex:none">Event log</button>':'<div class="pair" style="flex:none"><button class="btn" data-go="add-event">Add Event</button><button class="btn ghost" data-a="openlog">Event log</button></div>')+abReports()+'</main>'+tabs()};
 
 const REM=[['1d','1 day'],['1h','1 hour'],['10m','10 min']];
 const remOf=e=>e.rem||['10m'];
@@ -662,11 +683,11 @@ V.nudge=()=>{const {f,min}=nudgeInfo();return hdTab('Focus')+'<main class="main 
 
 function pupMood(){const c=S.stats.cons;return c<=10?{img:IMG.bone,cls:'bone',alt:'Momentum pup lying down as a skeleton',h:'Your pup needs you',t:'Consistency is at '+c+'%. Plan one small event today to bring it back.'}:c<50?{img:IMG.sad,cls:'sad',alt:'Momentum pup looking sad',h:streakNow()?streakNow()+'-day streak':'No streak yet',t:'Consistency dipped below 50%. Let\'s get back on track.'}:{img:IMG.pup,cls:'',alt:'Momentum pup mascot',h:streakNow()?streakNow()+'-day streak!':'Start a streak today',t:streakNow()>=5?'You\'re on a roll.':'Keep it going.'}}
 V.progress=()=>{const M=pupMood();const up=S.events.filter(e=>e.date>TODAY).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,2);const R=44,C=2*Math.PI*R;
-  return hdTab('Progress')+'<main class="main"><section class="card"><h2 class="lbl">Upcoming Events</h2>'+(up.length?up.map(e=>'<button class="evRow" data-a="openev" data-v="'+e.id+'"><span class="bar" style="background:'+cat(e.cat).color+'"></span><span class="t">'+sLabel(e.date)+'<br><span style="font-weight:500">'+fmtT(e.start)+'</span></span><span class="n">'+esc(e.name)+'</span><span class="c">'+esc(cat(e.cat).name)+'</span></button>').join(''):'<p class="empty">No upcoming events.</p>')+'</section>'
+  return hdTab('Progress')+'<main class="main prog"><section class="card"><h2 class="lbl">Upcoming Events</h2>'+(up.length?up.map(e=>'<button class="evRow" data-a="openev" data-v="'+e.id+'"><span class="bar" style="background:'+cat(e.cat).color+'"></span><span class="t">'+sLabel(e.date)+'<br><span style="font-weight:500">'+fmtT(e.start)+'</span></span><span class="n">'+esc(e.name)+'</span><span class="c">'+esc(cat(e.cat).name)+'</span></button>').join(''):'<p class="empty">No upcoming events.</p>')+'</section>'
   +'<section class="card" style="flex-direction:row;align-items:center;gap:12px;padding:10px 14px"><div style="flex:1"><b style="font-size:20px;display:block">'+M.h+'</b><span style="color:#4F5A6D">'+M.t+'</span></div><img class="mood '+M.cls+'" src="'+M.img+'" alt="'+M.alt+'" width="88" height="88"></section>'
-  +'<section class="card" style="flex-direction:row;align-items:center;gap:16px"><svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="'+S.stats.cons+' percent consistency"><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#E1E5EC" stroke-width="10"/><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#1A66FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-S.stats.cons/100)+'" transform="rotate(-90 52 52)"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+S.stats.cons+'%</text></svg><div><b style="font-size:17px">Consistency this week</b><br><span style="color:#4F5A6D;font-size:14px">You stuck to your plan on '+S.stats.days+' of 7 days.</span></div></section>'
+  +'<section class="card" style="flex-direction:row;align-items:center;gap:16px"><svg class="consRing" width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="'+S.stats.cons+' percent consistency"><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#E1E5EC" stroke-width="10"/><circle cx="52" cy="52" r="'+R+'" fill="none" stroke="#1A66FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-S.stats.cons/100)+'" transform="rotate(-90 52 52)"/><text x="52" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+S.stats.cons+'%</text></svg><div><b style="font-size:17px">Consistency this week</b><br><span style="color:#4F5A6D;font-size:14px">You stuck to your plan on '+S.stats.days+' of 7 days.</span></div></section>'
   +'<div class="hint">'+ic.spark+'<span><b>Pattern spotted.</b> '+esc(S.stats.pattern)+'</span></div>'
-  +'<div class="pair" style="margin-top:auto"><button class="btn ghost" data-go="growth">Growth</button><button class="btn" data-a="openrep">Reports</button></div></main>'+tabs()};
+  +abGrowth()+'</main>'+tabs()};
 
 V['progress-empty']=()=>hdTab('Progress')+'<main class="main"><section class="card"><h2 class="lbl">Upcoming Events</h2><p class="empty">No events yet</p><button class="btn ghost" style="height:44px;font-size:15px" data-go="add-event">Add your first event</button></section>'
   +'<section class="card" style="flex-direction:row;align-items:center;gap:12px"><b style="font-size:20px;flex:1">Hi! I\'ll cheer you on.</b><img src="'+IMG.pup+'" alt="Momentum pup mascot" width="110" height="110"></section>'
@@ -696,10 +717,27 @@ V['reports-week']=()=>{const f=[1,.86,.93,.8][Math.min(3,-ui.week)]||1;const wk=
   +'<div class="btns"><button class="btn ghost" data-a="openlogrep">See &amp; edit event log</button><button class="btn text" data-a="back">Back</button></div></main>'};
 
 const GROW={'4w':{l:['W5','W6','W7','W8'],v:[58,63,66,72]},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:[41,45,50,48,58,63,66,72]},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[30,35,41,50,63,72]}};
-V.growth=()=>{const G=S.stats.grow?S.stats.grow.slice(0,7).concat([S.stats.cons]):[20,20,20,20,20,20,20,20];const wc=weekCompletion(),lc=lastWeekCompletion(),fNow=focusSpan(weekStart(TODAY),TODAY),fLast=focusSpan(weekStart(addDays(TODAY,-7)),addDays(TODAY,-7));const df=fNow-fLast,dc=wc.pct-lc.pct;const g={'4w':{l:['W5','W6','W7','W8'],v:G.slice(4)},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:G},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[.42,.5,.6,.72,.88,1].map(f=>Math.round(20+(G[7]-20)*f))}}[ui.growth];const W=326,H=150,px=14,py=16;const xs=i=>px+i*(W-2*px)/(g.v.length-1),ys=v=>H-py-(v-20)/(80-20)*(H-2*py);
+function prodScore(){const G=S.stats.grow?S.stats.grow.slice(0,7).concat([S.stats.cons]):[20,20,20,20,20,20,20,20];const g={'4w':{l:['W5','W6','W7','W8'],v:G.slice(4)},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:G},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[.42,.5,.6,.72,.88,1].map(f=>Math.round(20+(G[7]-20)*f))}}[ui.growth];const W=326,H=150,px=14,py=16;const xs=i=>px+i*(W-2*px)/(g.v.length-1),ys=v=>H-py-(v-20)/(80-20)*(H-2*py);
   const pts=g.v.map((v,i)=>xs(i)+','+ys(v)).join(' ');const gain=g.v[g.v.length-1]-g.v[0];
+  return {g,gain,svg:'<svg width="100%" viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="Score rose from '+g.v[0]+' to '+g.v[g.v.length-1]+'"><polyline points="'+px+','+(H-py)+' '+pts+' '+xs(g.v.length-1)+','+(H-py)+'" fill="#E3ECFF" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="#1A66FF" stroke-width="3" stroke-linejoin="round"/>'+g.v.map((v,i)=>'<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="4" fill="#fff" stroke="#1A66FF" stroke-width="2"/>').join('')+'<text x="'+xs(g.v.length-1)+'" y="'+(ys(g.v[g.v.length-1])-10)+'" text-anchor="end" font-size="13" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+g.v[g.v.length-1]+'</text>'+g.l.map((l,i)=>'<text x="'+xs(i)+'" y="'+(H+14)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#4F5A6D" font-family="Inter,sans-serif">'+l+'</text>').join('')+'</svg>'}}
+/* Both versions: Growth is a productivity-score dropdown on Progress; Reports is a preview dropdown on Events */
+const abHd=(k,t,sub)=>'<button type="button" class="accHd" data-a="abtog" data-v="'+k+'" aria-expanded="'+!!ui.ab[k]+'" aria-controls="ab-'+k+'"><span class="accT">'+t+'<small>'+sub+'</small></span>'+'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'+'</button>';
+const abColl=(k,html)=>'<div class="coll" id="ab-'+k+'" data-open="'+!!ui.ab[k]+'"'+(ui.ab[k]?'':' inert')+'><div><div class="abBody">'+html+'</div></div></div>';
+function keepScroll(){const m=app.querySelector('.main'),t=m?m.scrollTop:0;render();const n=app.querySelector('.main');if(n)n.scrollTop=t}
+function abGrowth(){const {g,gain,svg}=prodScore();
+  return '<section class="card abDrop" style="margin-top:auto">'+abHd('grow','Productivity score','<span style="color:'+(gain>=0?'#1F8A5B':'#C62828')+'">'+(gain>=0?'↑ ':'↓ ')+Math.abs(gain)+' pts since '+g.l[0]+'</span> · now '+g.v[g.v.length-1])
+  +abColl('grow',seg([['4w','4 weeks'],['8w','8 weeks'],['6m','6 months']],ui.growth,'grow')+svg)+'</section>'}
+function abReports(){const w=ui.ab.repW;let tot,all,sub;
+  if(w){const wk=S.stats.week;tot=Object.entries(wk).map(([k,a])=>[k,a.reduce((x,y)=>x+y,0)*60]).sort((a,b)=>b[1]-a[1]);all=tot.reduce((a,b)=>a+b[1],0);sub='This week · '+dur(all)+' tracked'}
+  else{tot=totals(repItems(TODAY));all=tot.reduce((a,b)=>a+b[1],0);sub='Today · '+(all?dur(all)+' tracked':'nothing tracked yet')}
+  const stk='<div class="abStk" aria-hidden="true">'+tot.map(([k,v])=>'<i style="width:'+v/all*100+'%;background:'+cat(k).color+'"></i>').join('')+'</div>';
+  return '<section class="card abDrop" style="margin-top:auto">'+abHd('rep','Reports',sub)+stk
+  +abColl('rep','<div class="seg"><button aria-pressed="'+!w+'" data-a="abrepw" data-v="0">Today</button><button aria-pressed="'+!!w+'" data-a="abrepw" data-v="1">This week</button></div>'
+   +(tot.length?tot.map(([k,v])=>{const c=cat(k);return '<div class="stat"><b style="flex:1">'+esc(c.name)+'</b><small>'+dur(v)+' · '+Math.round(v/all*100)+'%</small></div><div class="meter"><i style="width:'+v/all*100+'%;background:'+c.color+'"></i></div>'}).join(''):'<p class="empty">Nothing tracked yet today.</p>')
+   +'<button class="btn ghost" data-a="'+(w?'abfullw':'openrep')+'">Open full report</button>')+'</section>'}
+V.growth=()=>{const G=S.stats.grow?S.stats.grow.slice(0,7).concat([S.stats.cons]):[20,20,20,20,20,20,20,20];const wc=weekCompletion(),lc=lastWeekCompletion(),fNow=focusSpan(weekStart(TODAY),TODAY),fLast=focusSpan(weekStart(addDays(TODAY,-7)),addDays(TODAY,-7));const df=fNow-fLast,dc=wc.pct-lc.pct;const {g,gain,svg}=prodScore();
   return hdBack('Growth')+'<main class="main">'+seg([['4w','4 weeks'],['8w','8 weeks'],['6m','6 months']],ui.growth,'grow')
-  +'<section class="card"><div class="stat"><b>Productivity score</b><small style="color:'+(gain>=0?'#1F8A5B':'#C62828')+';font-weight:700">'+(gain>=0?'↑ ':'↓ ')+Math.abs(gain)+' pts since '+g.l[0]+'</small></div><svg width="100%" viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="Score rose from '+g.v[0]+' to '+g.v[g.v.length-1]+'"><polyline points="'+px+','+(H-py)+' '+pts+' '+xs(g.v.length-1)+','+(H-py)+'" fill="#E3ECFF" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="#1A66FF" stroke-width="3" stroke-linejoin="round"/>'+g.v.map((v,i)=>'<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="4" fill="#fff" stroke="#1A66FF" stroke-width="2"/>').join('')+'<text x="'+xs(g.v.length-1)+'" y="'+(ys(g.v[g.v.length-1])-10)+'" text-anchor="end" font-size="13" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+g.v[g.v.length-1]+'</text>'+g.l.map((l,i)=>'<text x="'+xs(i)+'" y="'+(H+14)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#4F5A6D" font-family="Inter,sans-serif">'+l+'</text>').join('')+'</svg></section>'
+  +'<section class="card"><div class="stat"><b>Productivity score</b><small style="color:'+(gain>=0?'#1F8A5B':'#C62828')+';font-weight:700">'+(gain>=0?'↑ ':'↓ ')+Math.abs(gain)+' pts since '+g.l[0]+'</small></div>'+svg+'</section>'
   +'<section class="card"><h2 class="lbl">This week vs last week</h2><div class="cmp"><b>Focus time</b><span>'+dur(fNow)+'</span><span class="'+(df>=0?'up':'down')+'">'+(df>=0?'+':'−')+dur(Math.abs(df))+'</span><small>Same point last week</small><small>'+dur(fLast)+'</small><span></span><b>Completion</b><span>'+wc.pct+'%</span><span class="'+(dc>=0?'up':'down')+'">'+(dc>=0?'+':'−')+Math.abs(dc)+' pts</span><small>Same point last week</small><small>'+lc.pct+'%</small><span></span><b>Distractions</b><span>6</span><span class="up">5 fewer</span><small>Last week</small><small>11</small><span></span></div></section>'
   +'<section class="card" style="flex-direction:row;align-items:center;gap:10px"><img class="mood sm '+pupMood().cls+'" src="'+pupMood().img+'" alt="" width="70" height="70"><span>'+(S.stats.grow?(G[7]>G[3]?'You\'re up '+(G[7]-G[3])+' points over 4 weeks.':'Steady over the last 4 weeks.')+' Best streak so far: <b>'+bestStreak()+' days</b>.':'Your growth shows up here after your first week.')+'</span></section><div class="btns"><button class="btn text" data-a="back">Back</button></div></main>'};
 
@@ -946,7 +984,10 @@ const A={
   repw:()=>{nav[nav.length-1]={s:'reports-week'};render()},
   repday:v=>{ui.repDate=addDays(ui.repDate,Number(v));render()},
   week:v=>{ui.week=Math.min(0,ui.week+Number(v));render()},
-  grow:v=>{ui.growth=v;render()},
+  grow:v=>{ui.growth=v;keepScroll()},
+  abtog:(v,el)=>{const o=!ui.ab[v];ui.ab[v]=o;el.setAttribute('aria-expanded',o);const c=document.getElementById('ab-'+v);if(c){c.dataset.open=o;if(o)c.removeAttribute('inert');else c.setAttribute('inert','')}if(o)setTimeout(()=>{const m=app.querySelector('.main');if(m)m.scrollTo({top:m.scrollHeight,behavior:'smooth'})},320)},
+  abrepw:v=>{ui.ab.repW=v==='1';keepScroll()},
+  abfullw:()=>{ui.week=0;go('reports-week')},
   firstfocus:()=>{INIT['focus-start']({});nav=[{s:'focus-start'}];render()},
   wheel:v=>openWheel(v),
   dcm:v=>{const[y,m]=ui.dcalMonth.split('-').map(Number);ui.dcalMonth=iso(new Date(y,m-1+Number(v),1)).slice(0,7);render()},

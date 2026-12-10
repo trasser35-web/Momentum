@@ -17,6 +17,10 @@ Open [`prototype/index.html`](prototype/index.html).
 - The phone works like the real app: switch tabs, add, edit and delete events, start a focus session, and change goals. Changes last until you reload the page.
 - The side demo panel (jump to any screen, try scenarios, reset sample data) is hidden in this repo's copy, so the page shows just the phone. To bring it back, remove the `hidden` attribute from the `<aside class="rail">` element in `prototype/index.html`. Keep it hidden when syncing a new prototype build into the repo.
 - Sample data follows the date on your device, so "today" is always your today. Past and upcoming sample events keep the same spacing around it.
+- **Productivity score and Reports dropdowns.** At the bottom of Progress, Growth is a **Productivity score** dropdown holding the score graph (4 weeks, 8 weeks, 6 months). At the bottom of Events, Reports is a preview showing today's tracked time, opening into a Today / This week breakdown and an Open full report button.
+- **A/B test.** Each visitor is randomly shown Version A or Version B, and keeps the same version when they come back (saved in the browser's localStorage). Preview either one by adding `?variant=a` or `?variant=b` to the URL; a preview doesn't change the saved assignment. The version is sent to Microsoft Clarity as `clarity("set", "variant", "A" | "B")`, and previews also set `variant_preview` to `true` so they can be filtered out. The only difference between the versions is how you add an event:
+  - **Version A:** the Add Event button next to Event log on the Events screen.
+  - **Version B:** a floating **+** button at the bottom right, just above the tab bar, on the Progress and Events screens. It stays in place as the page scrolls.
 - The page loads the Inter font from Google Fonts and falls back to a system font when offline.
 - Every change since the prototype was built from Wireframe V4 is listed in [`prototype/CHANGELOG.md`](prototype/CHANGELOG.md).
 - Before, after and side-by-side screenshots for each change are in [`prototype/changes/`](prototype/changes/), one numbered folder per change.
