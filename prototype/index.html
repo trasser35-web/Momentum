@@ -34,6 +34,7 @@ body{margin:0;background:var(--page);color:var(--pageInk);font:15px/1.5 Inter,sy
 .rail button:hover{border-color:#1A66FF}.rail button.on{background:#1A66FF;color:#fff;border-color:#1A66FF}
 .rail .wide{width:100%;text-align:left;border-radius:10px}
 @media(max-width:760px){.rail{width:min(390px,100%)}}
+.rail[hidden]{display:none}
 
 /* app */
 .app{position:absolute;inset:0;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif}
@@ -291,7 +292,8 @@ small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;colum
 <body>
 <div class="stage">
   <div class="phoneWrap" id="wrap"><div class="phone" id="phone"><div class="app" id="app"></div></div></div>
-  <aside class="rail" aria-label="Demo controls">
+  <!-- REPO ONLY: the demo rail is hidden on the GitHub version. Keep the hidden attribute when syncing a new prototype build here. -->
+  <aside class="rail" aria-label="Demo controls" hidden>
     <h2>Momentum V4 prototype</h2>
     <p>Tap through the phone like the real app. Everything you add, edit or delete stays for this visit. Sample data is set on Sun, Nov 22.</p>
     <h3>Try a scenario</h3>
