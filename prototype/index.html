@@ -209,9 +209,9 @@ small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;colum
 .cmp{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:baseline;font-size:14px}
 .cmp b{font-size:15px}.cmp small{color:#4F5A6D}.cmp .up{color:#1F8A5B;font-weight:700;font-size:13px;text-align:right}
 .fab{position:absolute;right:18px;bottom:94px;width:58px;height:58px;border-radius:50%;border:0;background:#1A66FF;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:4;box-shadow:0 8px 20px rgba(26,102,255,.35),0 2px 6px rgba(10,26,61,.2)}.fab svg{width:28px;height:28px}.fab:active{transform:scale(.95)}
-.app:has(.fab) .main{padding-bottom:82px}
-/* Version B: Progress gets a bit more compact so the closed score dropdown sits fully above the floating + */
-[data-variant=B] .prog{gap:12px}[data-variant=B] .prog .hint{padding:8px 12px}[data-variant=B] .prog>.card:first-child{gap:8px}[data-variant=B] .prog .consRing{width:84px;height:84px}[data-variant=B] .prog .mood{width:72px;height:72px}[data-variant=B] .prog .mood.bone{width:94px;height:auto;margin:-6px -4px -6px 0}[data-variant=B] .prog .abDrop .accHd{min-height:54px}
+.app:has(.fab) .main{padding-bottom:88px}
+/* Progress: roomier cards now that the Growth/Reports buttons are gone; the page scrolls */
+.prog{gap:16px}.prog>.card{padding:18px;gap:12px}.prog .evRow{min-height:54px}.prog .consRing{width:124px;height:124px}.prog .mood{width:112px;height:112px}.prog .mood.bone{width:136px;height:auto}.prog .hint{padding:14px 16px;font-size:14px}.prog .abDrop{padding:0}.prog .abDrop .accHd{min-height:64px}
 .abDrop{padding:0;gap:0;overflow:hidden;flex:none}.abDrop .accHd{min-height:58px}.abDrop .accT{flex-direction:column;align-items:flex-start;gap:0}.abDrop .accT small{font-weight:600;color:#4F5A6D;font-size:13px}.abDrop .coll>div>*{margin-top:0}.abBody{display:flex;flex-direction:column;gap:10px;padding:2px 14px 14px}
 .abStk{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#E1E5EC;margin:0 14px 14px}.abStk i{display:block;height:100%}.abDrop:has([aria-expanded=true]) .abStk{display:none}
 .toast{position:absolute;left:16px;right:16px;bottom:92px;background:#0A1A3D;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600;z-index:5;animation:tin .2s ease-out}
