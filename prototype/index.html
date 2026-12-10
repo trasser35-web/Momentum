@@ -178,6 +178,9 @@ small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;colum
 .streak{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
 .streak span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#4F5A6D}
 .streak i{width:32px;height:32px;border-radius:50%;border:2px solid #C5CCD8;display:flex;align-items:center;justify-content:center;color:#fff}
+.streak .fut{opacity:.45}.streak .fut i{border-style:dashed}
+.meter .tgt{position:absolute;top:0;bottom:0;width:2px;background:#0A1A3D;border-radius:1px}
+.cmp .down{color:#C62828;font-weight:700;font-size:13px;text-align:right}
 .streak i.hit{background:#1F8A5B;border-color:#1F8A5B}.streak i.now{border-color:#1A66FF}
 .step{display:flex;align-items:center;gap:8px}
 .step button{width:40px;height:40px;border-radius:50%;border:1px solid #C5CCD8;background:#fff;font-size:20px;font-weight:700;cursor:pointer;color:#1A66FF}
@@ -295,7 +298,7 @@ small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;colum
   <!-- REPO ONLY: the demo rail is hidden on the GitHub version. Keep the hidden attribute when syncing a new prototype build here. -->
   <aside class="rail" aria-label="Demo controls" hidden>
     <h2>Momentum V4 prototype</h2>
-    <p>Tap through the phone like the real app. Everything you add, edit or delete stays for this visit. Sample data is set on Sun, Nov 22.</p>
+    <p>Tap through the phone like the real app. Everything you add, edit or delete stays for this visit. Sample data follows today's date on this device.</p>
     <h3>Try a scenario</h3>
     <button class="wide" data-demo="drift">Drift to another app during focus</button>
     <button class="wide" data-demo="switch">Switch account (personas or guest)…</button>
@@ -309,7 +312,11 @@ small:has(>.kind){display:flex!important;align-items:center;flex-wrap:wrap;colum
 <script>
 {
 const IMG={logo:'logo.png',pup:'pup.png',sad:'pup-sad.png',bone:'pup-bone.png'};
-const TODAY='2026-11-22';
+const SAMPLE_BASE='2026-11-22';
+const isoLocal=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=isoLocal(new Date());
+const SHIFT=Math.round((Date.UTC(...TODAY.split('-').map((v,i)=>i===1?v-1:+v))-Date.UTC(2026,10,22))/864e5);
+const sd=s=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+SHIFT);return isoLocal(d)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic={
   back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -340,7 +347,7 @@ const PERS={
   cats:['Work','Fitness',null,'Personal'],prod:[1,0,0,0],
   past:[['e1','Spin class','school','2026-11-03',1080,1140],['e2','Quarterly review','work','2026-11-03',600,660],['e3','Dentist','pers','2026-11-13',540,600],['e4','Budget check-in','work','2026-11-16',840,900,1]],
   series:['Team meeting','work',600,660,'Weekly sync with the finance team.'],
-  lw:['Lunch & walk','pers',780,840],da:['Q4 forecast deck','work',900,990,'Slides for the Monday leadership review.'],
+  lw:['Lunch & walk','pers',780,840],da:['Q4 forecast deck','work',900,990,'Slides for the leadership review.'],
   e5:['Leadership review','work','2026-11-25',1080,1110,'Present the Q4 forecast.'],
   log:['Email & planning','work',510,555],
   usage:[['Gmail',510,535],['Slack',535,555],['Zoom',600,655],['Instagram',655,660],['YouTube',660,700],['Excel',900,930],['YouTube',930,945],['Excel',945,990],['Netflix',1200,1225],['TikTok',1230,1245],['Reddit',1250,1262]],
@@ -394,14 +401,14 @@ const BASE_SET=()=>({autoFocus:true,focusLen:25,evRemind:true,daily:true,weekly:
 function sample(pid='sally'){
   if(pid==='guest')return{pid:'guest',cats:['Work','School',null,'Personal'].map((n,i)=>n&&({id:CAT_IDS[i],name:n,color:CAT_COL[i],prod:i<2})).filter(Boolean),events:[],logs:[],usage:[],apps:{},
     goals:{focus:240,completion:80,streak:5,ent:60,social:30,remind:true,after:10,checkin:true},stats:mergeWeek({cats:['Work','School',null,'Personal'],stats:GUEST_STATS}),focus:null,goalsSet:false,signedIn:true,user:{name:'Guest',email:'',guest:true},settings:BASE_SET()};
-  const P=PERS[pid];const ev=(a)=>({id:a[0],name:a[1],cat:a[2],date:a[3],start:a[4],end:a[5],repeat:'none',focus:!!a[6],remind:!!a[6],desc:''});
+  const P=PERS[pid];const ev=(a)=>({id:a[0],name:a[1],cat:a[2],date:sd(a[3]),start:a[4],end:a[5],repeat:'none',focus:!!a[6],remind:!!a[6],desc:''});
   return{pid,
   cats:P.cats.map((n,i)=>n&&({id:CAT_IDS[i],name:n,color:CAT_COL[i],prod:!!P.prod[i]})).filter(Boolean),
   events:P.past.map(ev).concat([
     {id:'lw',name:P.lw[0],cat:P.lw[1],date:TODAY,start:P.lw[2],end:P.lw[3],repeat:'none',focus:false,remind:false,desc:''},
     {id:'da',name:P.da[0],cat:P.da[1],date:TODAY,start:P.da[2],end:P.da[3],repeat:'none',focus:true,remind:true,desc:P.da[4]},
-    {id:'e5',name:P.e5[0],cat:P.e5[1],date:P.e5[2],start:P.e5[3],end:P.e5[4],repeat:'none',focus:false,remind:true,desc:P.e5[5]}
-  ]).concat(['2026-11-08','2026-11-15'].concat(genDates('weekly',null,TODAY)).map((d,i)=>({id:d===TODAY?'tm':'tm_'+i,name:P.series[0],cat:P.series[1],date:d,start:P.series[2],end:P.series[3],repeat:'weekly',focus:true,remind:false,desc:P.series[4],series:'S1'}))),
+    {id:'e5',name:P.e5[0],cat:P.e5[1],date:sd(P.e5[2]),start:P.e5[3],end:P.e5[4],repeat:'none',focus:false,remind:true,desc:P.e5[5]}
+  ]).concat(['2026-11-08','2026-11-15'].map(sd).concat(genDates('weekly',null,TODAY)).map((d,i)=>({id:d===TODAY?'tm':'tm_'+i,name:P.series[0],cat:P.series[1],date:d,start:P.series[2],end:P.series[3],repeat:'weekly',focus:true,remind:false,desc:P.series[4],series:'S1'}))),
   logs:[{id:'l1',date:TODAY,start:P.log[2],end:P.log[3],name:P.log[0],cat:P.log[1],kind:'focus',note:''}],
   usage:P.usage.map(([app,start,end])=>({app,date:TODAY,start,end})),
   apps:Object.fromEntries(Object.entries(P.apps).map(([k,[kind,cls]])=>[k,{kind,cls}])),
@@ -411,7 +418,7 @@ function sample(pid='sally'){
 const PS={};
 function mergeWeek(P){const st={...P.stats,week:{...P.stats.week}};if(!P.cats[2]){const fold=P.cats[3]?'pers':'work';st.week[fold]=st.week[fold].map((v,i)=>v+st.week.ent[i]);delete st.week.ent}return st}
 let S;
-let nav=[{s:'progress'}];let draft=null;let ui={skipEv:{},logOpen:{},month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w',del:'one'};let toastMsg='';let toastT;
+let nav=[{s:'progress'}];let draft=null;let ui={skipEv:{},logOpen:{},month:TODAY.slice(0,7),sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w',del:'one'};let toastMsg='';let toastT;
 
 /* ---------- helpers ---------- */
 const cat=id=>S.cats.find(c=>c.id===id)||{name:'Other',color:'#9AA3B2'};
@@ -432,7 +439,7 @@ const isNew=()=>!S.events.length&&!S.logs.length;
 function toast(m){toastMsg=m;clearTimeout(toastT);toastT=setTimeout(()=>{toastMsg='';const t=document.querySelector('.toast');t&&t.remove()},2600)}
 const cur=()=>nav[nav.length-1];
 
-const HORIZON='2027-02-28';
+const HORIZON=sd('2027-02-28');
 function genDates(rep,c,start){const out=[];if(rep==='none')return[start];
   if(rep==='daily'){for(let d=start;d<=HORIZON&&out.length<60;d=addDays(d,1))out.push(d);return out}
   if(rep==='weekly'){for(let d=start;d<=HORIZON&&out.length<60;d=addDays(d,7))out.push(d);return out}
@@ -653,7 +660,7 @@ V.notification=()=>{const {f,min}=nudgeInfo();return '<div class="other"><div st
 
 V.nudge=()=>{const {f,min}=nudgeInfo();return hdTab('Focus')+'<main class="main pad" style="text-align:center;align-items:center"><img class="pup" src="'+IMG.sad+'" alt="Momentum pup looking sad" width="190" height="190"><h2 style="margin:0;font-size:26px;font-weight:800">Time to refocus?</h2><p style="margin:0;color:#4F5A6D">You\'ve spent '+min+' min on YouTube during your '+esc(cat(f.cat).name)+' focus block “'+esc(f.name)+'”.</p><div class="btns" style="width:100%"><button class="btn" data-a="refocus">Refocus now</button><button class="btn ghost" data-a="snooze">5 more minutes</button><button class="btn text" data-a="asbreak">It was a break, log it as Break</button></div></main>'+tabs()};
 
-function pupMood(){const c=S.stats.cons;return c<=10?{img:IMG.bone,cls:'bone',alt:'Momentum pup lying down as a skeleton',h:'Your pup needs you',t:'Consistency is at '+c+'%. Plan one small event today to bring it back.'}:c<50?{img:IMG.sad,cls:'sad',alt:'Momentum pup looking sad',h:S.stats.streak?S.stats.streak+'-day streak':'No streak yet',t:'Consistency dipped below 50%. Let\'s get back on track.'}:{img:IMG.pup,cls:'',alt:'Momentum pup mascot',h:S.stats.streak?S.stats.streak+'-day streak!':'Start a streak today',t:S.stats.streak>=5?'You\'re on a roll.':'Keep it going.'}}
+function pupMood(){const c=S.stats.cons;return c<=10?{img:IMG.bone,cls:'bone',alt:'Momentum pup lying down as a skeleton',h:'Your pup needs you',t:'Consistency is at '+c+'%. Plan one small event today to bring it back.'}:c<50?{img:IMG.sad,cls:'sad',alt:'Momentum pup looking sad',h:streakNow()?streakNow()+'-day streak':'No streak yet',t:'Consistency dipped below 50%. Let\'s get back on track.'}:{img:IMG.pup,cls:'',alt:'Momentum pup mascot',h:streakNow()?streakNow()+'-day streak!':'Start a streak today',t:streakNow()>=5?'You\'re on a roll.':'Keep it going.'}}
 V.progress=()=>{const M=pupMood();const up=S.events.filter(e=>e.date>TODAY).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,2);const R=44,C=2*Math.PI*R;
   return hdTab('Progress')+'<main class="main"><section class="card"><h2 class="lbl">Upcoming Events</h2>'+(up.length?up.map(e=>'<button class="evRow" data-a="openev" data-v="'+e.id+'"><span class="bar" style="background:'+cat(e.cat).color+'"></span><span class="t">'+sLabel(e.date)+'<br><span style="font-weight:500">'+fmtT(e.start)+'</span></span><span class="n">'+esc(e.name)+'</span><span class="c">'+esc(cat(e.cat).name)+'</span></button>').join(''):'<p class="empty">No upcoming events.</p>')+'</section>'
   +'<section class="card" style="flex-direction:row;align-items:center;gap:12px;padding:10px 14px"><div style="flex:1"><b style="font-size:20px;display:block">'+M.h+'</b><span style="color:#4F5A6D">'+M.t+'</span></div><img class="mood '+M.cls+'" src="'+M.img+'" alt="'+M.alt+'" width="88" height="88"></section>'
@@ -682,27 +689,39 @@ const WEEK={work:[3,3,2.5,3,2.5,0,0],school:[2,2.5,2,2,1.5,1,.5],ent:[1,.5,1,.5,
 V['reports-week']=()=>{const f=[1,.86,.93,.8][Math.min(3,-ui.week)]||1;const wk=Object.fromEntries(Object.entries(S.stats.week).map(([k,a])=>[k,a.map(v=>v*f)]));
   const days=[0,1,2,3,4,5,6].map(i=>Object.keys(wk).reduce((s,k)=>s+wk[k][i],0));const mx=Math.max(...days);const tot=Object.entries(wk).map(([k,a])=>[k,a.reduce((x,y)=>x+y,0)*60]).sort((a,b)=>b[1]-a[1]);const all=tot.reduce((a,b)=>a+b[1],0);
   const end=addDays(TODAY,ui.week*7),st=addDays(end,-6);
-  return hdBack('Reports')+'<main class="main">'+repSeg('w')+'<div class="dayNav"><button class="ib" data-a="week" data-v="-1" aria-label="Previous week">'+ic.prev+'</button><b>'+sLabel(st)+' – '+D(end).getDate()+' · '+dur(all)+' tracked</b><button class="ib" data-a="week" data-v="1" aria-label="Next week"'+(ui.week>=0?' disabled style="opacity:.3"':'')+'>'+ic.next+'</button></div>'
-  +'<section class="card"><div class="bars">'+['M','T','W','T','F','S','S'].map((d,i)=>'<div><div class="stk" style="height:'+days[i]/mx*100+'%">'+Object.keys(wk).map(k=>'<i style="display:block;height:'+(wk[k][i]/days[i]*100)+'%;background:'+cat(k).color+'"></i>').join('')+'</div><small>'+d+'</small></div>').join('')+'</div></section>'
+  return hdBack('Reports')+'<main class="main">'+repSeg('w')+'<div class="dayNav"><button class="ib" data-a="week" data-v="-1" aria-label="Previous week">'+ic.prev+'</button><b>'+sLabel(st)+' – '+(st.slice(0,7)===end.slice(0,7)?D(end).getDate():sLabel(end))+' · '+dur(all)+' tracked</b><button class="ib" data-a="week" data-v="1" aria-label="Next week"'+(ui.week>=0?' disabled style="opacity:.3"':'')+'>'+ic.next+'</button></div>'
+  +'<section class="card"><div class="bars">'+[0,1,2,3,4,5,6].map(i=>'SMTWTFS'[D(addDays(st,i)).getDay()]).map((d,i)=>'<div><div class="stk" style="height:'+days[i]/mx*100+'%">'+Object.keys(wk).map(k=>'<i style="display:block;height:'+(wk[k][i]/days[i]*100)+'%;background:'+cat(k).color+'"></i>').join('')+'</div><small>'+d+'</small></div>').join('')+'</div></section>'
   +'<section class="card"><h2 class="lbl">Where your time went</h2>'+tot.map(([k,v])=>{const c=cat(k);return '<div class="stat"><b style="flex:1">'+esc(c.name)+'</b><small>'+dur(v)+' · '+Math.round(v/all*100)+'%</small></div><div class="meter"><i style="width:'+v/all*100+'%;background:'+c.color+'"></i></div>'}).join('')+'</section>'
   +'<div class="hint">'+ic.spark+'<span><b>Pattern spotted.</b> '+esc(S.stats.pattern)+'</span></div>'
   +'<div class="btns"><button class="btn ghost" data-a="openlogrep">See &amp; edit event log</button><button class="btn text" data-a="back">Back</button></div></main>'};
 
 const GROW={'4w':{l:['W5','W6','W7','W8'],v:[58,63,66,72]},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:[41,45,50,48,58,63,66,72]},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[30,35,41,50,63,72]}};
-V.growth=()=>{const G=S.stats.grow||[20,20,20,20,20,20,20,20];const g={'4w':{l:['W5','W6','W7','W8'],v:G.slice(4)},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:G},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[.42,.5,.6,.72,.88,1].map(f=>Math.round(20+(G[7]-20)*f))}}[ui.growth];const W=326,H=150,px=14,py=16;const xs=i=>px+i*(W-2*px)/(g.v.length-1),ys=v=>H-py-(v-20)/(80-20)*(H-2*py);
+V.growth=()=>{const G=S.stats.grow?S.stats.grow.slice(0,7).concat([S.stats.cons]):[20,20,20,20,20,20,20,20];const wc=weekCompletion(),lc=lastWeekCompletion(),fNow=focusSpan(weekStart(TODAY),TODAY),fLast=focusSpan(weekStart(addDays(TODAY,-7)),addDays(TODAY,-7));const df=fNow-fLast,dc=wc.pct-lc.pct;const g={'4w':{l:['W5','W6','W7','W8'],v:G.slice(4)},'8w':{l:['W1','W2','W3','W4','W5','W6','W7','W8'],v:G},'6m':{l:['Jun','Jul','Aug','Sep','Oct','Nov'],v:[.42,.5,.6,.72,.88,1].map(f=>Math.round(20+(G[7]-20)*f))}}[ui.growth];const W=326,H=150,px=14,py=16;const xs=i=>px+i*(W-2*px)/(g.v.length-1),ys=v=>H-py-(v-20)/(80-20)*(H-2*py);
   const pts=g.v.map((v,i)=>xs(i)+','+ys(v)).join(' ');const gain=g.v[g.v.length-1]-g.v[0];
   return hdBack('Growth')+'<main class="main">'+seg([['4w','4 weeks'],['8w','8 weeks'],['6m','6 months']],ui.growth,'grow')
-  +'<section class="card"><div class="stat"><b>Productivity score</b><small style="color:#1F8A5B;font-weight:700">↑ '+gain+' pts since '+g.l[0]+'</small></div><svg width="100%" viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="Score rose from '+g.v[0]+' to '+g.v[g.v.length-1]+'"><polyline points="'+px+','+(H-py)+' '+pts+' '+xs(g.v.length-1)+','+(H-py)+'" fill="#E3ECFF" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="#1A66FF" stroke-width="3" stroke-linejoin="round"/>'+g.v.map((v,i)=>'<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="4" fill="#fff" stroke="#1A66FF" stroke-width="2"/>').join('')+'<text x="'+xs(g.v.length-1)+'" y="'+(ys(g.v[g.v.length-1])-10)+'" text-anchor="end" font-size="13" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+g.v[g.v.length-1]+'</text>'+g.l.map((l,i)=>'<text x="'+xs(i)+'" y="'+(H+14)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#4F5A6D" font-family="Inter,sans-serif">'+l+'</text>').join('')+'</svg></section>'
-  +'<section class="card"><h2 class="lbl">This week vs last week</h2><div class="cmp"><b>Focus time</b><span>14h 20m</span><span class="up">+1h 20m</span><small>Last week</small><small>13h</small><span></span><b>Completion</b><span>67%</span><span class="up">+9 pts</span><small>Last week</small><small>58%</small><span></span><b>Distractions</b><span>6</span><span class="up">5 fewer</span><small>Last week</small><small>11</small><span></span></div></section>'
-  +'<section class="card" style="flex-direction:row;align-items:center;gap:10px"><img class="mood sm '+pupMood().cls+'" src="'+pupMood().img+'" alt="" width="70" height="70"><span>'+(S.stats.grow?(G[7]>G[3]?'You\'re up '+(G[7]-G[3])+' points over 4 weeks.':'Steady over the last 4 weeks.')+' Best streak so far: <b>'+S.stats.best+' days</b>.':'Your growth shows up here after your first week.')+'</span></section><div class="btns"><button class="btn text" data-a="back">Back</button></div></main>'};
+  +'<section class="card"><div class="stat"><b>Productivity score</b><small style="color:'+(gain>=0?'#1F8A5B':'#C62828')+';font-weight:700">'+(gain>=0?'↑ ':'↓ ')+Math.abs(gain)+' pts since '+g.l[0]+'</small></div><svg width="100%" viewBox="0 0 '+W+' '+(H+18)+'" role="img" aria-label="Score rose from '+g.v[0]+' to '+g.v[g.v.length-1]+'"><polyline points="'+px+','+(H-py)+' '+pts+' '+xs(g.v.length-1)+','+(H-py)+'" fill="#E3ECFF" stroke="none"/><polyline points="'+pts+'" fill="none" stroke="#1A66FF" stroke-width="3" stroke-linejoin="round"/>'+g.v.map((v,i)=>'<circle cx="'+xs(i)+'" cy="'+ys(v)+'" r="4" fill="#fff" stroke="#1A66FF" stroke-width="2"/>').join('')+'<text x="'+xs(g.v.length-1)+'" y="'+(ys(g.v[g.v.length-1])-10)+'" text-anchor="end" font-size="13" font-weight="800" fill="#0F1B33" font-family="Inter,sans-serif">'+g.v[g.v.length-1]+'</text>'+g.l.map((l,i)=>'<text x="'+xs(i)+'" y="'+(H+14)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#4F5A6D" font-family="Inter,sans-serif">'+l+'</text>').join('')+'</svg></section>'
+  +'<section class="card"><h2 class="lbl">This week vs last week</h2><div class="cmp"><b>Focus time</b><span>'+dur(fNow)+'</span><span class="'+(df>=0?'up':'down')+'">'+(df>=0?'+':'−')+dur(Math.abs(df))+'</span><small>Same point last week</small><small>'+dur(fLast)+'</small><span></span><b>Completion</b><span>'+wc.pct+'%</span><span class="'+(dc>=0?'up':'down')+'">'+(dc>=0?'+':'−')+Math.abs(dc)+' pts</span><small>Same point last week</small><small>'+lc.pct+'%</small><span></span><b>Distractions</b><span>6</span><span class="up">5 fewer</span><small>Last week</small><small>11</small><span></span></div></section>'
+  +'<section class="card" style="flex-direction:row;align-items:center;gap:10px"><img class="mood sm '+pupMood().cls+'" src="'+pupMood().img+'" alt="" width="70" height="70"><span>'+(S.stats.grow?(G[7]>G[3]?'You\'re up '+(G[7]-G[3])+' points over 4 weeks.':'Steady over the last 4 weeks.')+' Best streak so far: <b>'+bestStreak()+' days</b>.':'Your growth shows up here after your first week.')+'</span></section><div class="btns"><button class="btn text" data-a="back">Back</button></div></main>'};
 
-function prodToday(){return repItems(TODAY).filter(l=>cat(l.cat).prod).reduce((s,l)=>s+l.end-l.start,0)}
+function prodOn(d){return repItems(d).filter(l=>cat(l.cat).prod).reduce((s,l)=>s+l.end-l.start,0)}
+function prodToday(){return prodOn(TODAY)}
+/* One source for goals, completion and streaks, used by Progress, Time, Growth and Set Goals */
+const weekStart=d=>addDays(d,-((D(d).getDay()+6)%7));
+function hitsLast7(){return [0,1,2,3,4,5,6].map(i=>i<6?S.stats.hit.includes(i):prodToday()>=S.goals.focus)}
+function weekHits(){const ti=(D(TODAY).getDay()+6)%7,h=hitsLast7();return [0,1,2,3,4,5,6].map(i=>i<=ti?h[6-(ti-i)]:false)}
+function streakNow(){const h=hitsLast7();let i=h[6]?6:5,n=0;while(i>=0&&h[i]){n++;i--}return n}
+function bestStreak(){return Math.max(S.stats.best||0,streakNow())}
+function completionFor(ws,cutDate){const we=addDays(ws,6);const ev=S.events.filter(e=>e.date>=ws&&e.date<=we);const cut=nowMin();
+  const done=ev.filter(e=>e.date<cutDate||(e.date===cutDate&&e.end<=cut)).length;return{done,of:ev.length,pct:ev.length?Math.round(done/ev.length*100):0}}
+function weekCompletion(){return completionFor(weekStart(TODAY),TODAY)}
+function lastWeekCompletion(){const d=addDays(TODAY,-7);return completionFor(weekStart(d),d)}
+function focusSpan(from,to){let m=0;for(let d=from;d<=to;d=addDays(d,1))m+=prodOn(d);return m}
 function clsToday(c){return usageIn(TODAY,0,1440).filter(u=>(S.apps[u.app]||{}).cls===c).reduce((s,u)=>s+u.min,0)}
 V.time=()=>{const g=S.goals;const p=prodToday();const pct=Math.min(100,Math.round(p/g.focus*100));const ent=clsToday('ent'),soc=clsToday('social'),unl=usageIn(TODAY,0,1440).filter(u=>!(S.apps[u.app]||{}).cls).length;
-  const hit=[0,1,2,3,4,5].map(i=>S.stats.hit.includes(i)).concat([p>=g.focus*0.5]);
+  const ti=(D(TODAY).getDay()+6)%7;const hit=weekHits();const wc=weekCompletion();
   return hdTab('Time Management')+'<main class="main"><button class="card" data-go="set-goals" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>Productivity goal</b><span class="big2">'+pct+'%</span></div><div class="meter"><i style="width:'+pct+'%;background:#1A66FF"></i></div><small style="color:#4F5A6D">'+dur(p)+' of '+dur(g.focus)+' focus today</small></button>'
-  +'<button class="card" data-go="set-goals" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>Weekly event completion</b><span class="big2">'+(S.stats.of?Math.round(S.stats.done/S.stats.of*100):0)+'%</span></div><div class="meter" style="position:relative"><i style="width:'+(S.stats.of?Math.round(S.stats.done/S.stats.of*100):0)+'%;background:#1F8A5B"></i></div><small style="color:#4F5A6D">'+S.stats.done+' of '+S.stats.of+' events done · target '+g.completion+'%</small></button>'
-  +'<section class="card"><div class="stat"><b>Productivity streak</b><span class="big2">'+hit.filter(Boolean).length+'/7</span></div><div class="streak">'+['M','T','W','T','F','S','S'].map((d,i)=>'<span><i class="'+(hit[i]?'hit':'')+(i===6?' now':'')+'">'+(hit[i]?ic.check:'')+'</i>'+d+'</span>').join('')+'</div><small style="color:#4F5A6D">This week · Mon–Sun · goal '+g.streak+'/7</small></section>'
+  +'<button class="card" data-go="set-goals" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>Weekly event completion</b><span class="big2">'+wc.pct+'%</span></div><div class="meter" style="position:relative"><i style="width:'+wc.pct+'%;background:#1F8A5B"></i><b class="tgt" style="left:'+g.completion+'%" title="Target"></b></div><small style="color:#4F5A6D">'+wc.done+' of '+wc.of+' events done this week · target '+g.completion+'%</small></button>'
+  +'<section class="card"><div class="stat"><b>Productivity streak</b><span class="big2">'+hit.filter(Boolean).length+'/7</span></div><div class="streak">'+['M','T','W','T','F','S','S'].map((d,i)=>'<span'+(i>ti?' class="fut"':'')+'><i class="'+(hit[i]?'hit':'')+(i===ti?' now':'')+'">'+(hit[i]?ic.check:'')+'</i>'+d+'</span>').join('')+'</div><small style="color:#4F5A6D">This week · Mon–Sun · a day counts when you reach '+dur(g.focus)+' of focus · goal '+g.streak+'/7</small></section>'
   +'<button class="card" data-go="usage" style="border:0;text-align:left;cursor:pointer"><div class="stat"><b>App &amp; website usage</b><small style="color:#1A66FF;font-weight:700">See all ›</small></div>'+[['Entertainment',ent,g.ent,'#E07A12'],['Social media',soc,g.social,'#C2185B']].map(([n,v,lim,col])=>'<div class="stat"><span>'+n+'</span><small style="'+(v>lim?'color:#C62828;font-weight:700':'')+'">'+dur(v)+' of '+dur(lim)+'</small></div><div class="meter"><i style="width:'+Math.min(100,v/lim*100)+'%;background:'+col+'"></i></div>').join('')+(unl?'<small style="color:#8D6E00;font-weight:600">'+unl+(unl>1?' apps need':' app needs')+' a label</small>':'')+'</button>'
   +'<div class="btns"><button class="btn" data-go="set-goals">Set goals</button></div></main>'+tabs()};
 V.usage=()=>{const us=usageIn(TODAY,0,1440).sort((a,b)=>b.min-a.min);const tot={prod:0,ent:0,social:0,none:0};us.forEach(u=>{tot[(S.apps[u.app]||{}).cls||'none']+=u.min});const all=us.reduce((a,u)=>a+u.min,0)||1;
@@ -798,7 +817,7 @@ function swSheet(){const cur=S.signedIn?S.pid:null;const row=(id,nm,av,l1,l2)=>'
   +'<h3 class="lbl swh">Try it fresh</h3><div class="swlist">'+row('guest','Guest','<span class="bigav guest" aria-hidden="true">'+ic.prof+'</span>','Starts as a brand-new user with no data','')+'</div>'
   +(S.signedIn&&!S.user.guest?'<div class="btns" style="margin-top:10px"><button class="btn ghost" data-a="swsettings">Account &amp; settings</button></div>':'')+'</div>'}
 function switchTo(id){if(S.pid&&S.pid!=='guest'&&S.signedIn)PS[S.pid]=S;S=id!=='guest'&&PS[id]?PS[id]:sample(id);S.signedIn=true;S.focus=null;
-  ui={...ui,sw:false,aconf:null,sheet:null,ym:null,wcal:false,confirm:null,rep:null,dcal:false,skipEv:{},logOpen:{},month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w'};draft=null;
+  ui={...ui,sw:false,aconf:null,sheet:null,ym:null,wcal:false,confirm:null,rep:null,dcal:false,skipEv:{},logOpen:{},month:TODAY.slice(0,7),sel:TODAY,logDate:TODAY,repDate:TODAY,week:0,growth:'8w'};draft=null;
   nav=[{s:'progress'}];toast(id==='guest'?'Now using a guest account. Everything starts fresh.':'Now signed in as '+S.user.name+'.');render()}
 function signIn(user,msg){S.signedIn=true;S.user=user;ui.auth={};nav=[{s:'progress'}];if(INIT.progress)INIT.progress({});toast(msg);render()}
 function render(){let c=cur();if(c.s==='progress-empty'&&!isNew())c.s='progress';else if(c.s==='progress'&&isNew()&&nav.length===1)c.s='progress-empty';
@@ -958,7 +977,7 @@ document.querySelector('.rail').addEventListener('click',e=>{const b=e.target.cl
   if(d==='drift'){if(!S.focus){INIT['focus-start']({});startFocus()}S.focus.drift=true;nav=[{s:'focus'},{s:'notification'}];render()}
   if(d==='newuser')switchTo('guest');
   if(d==='switch'){ui.sw=true;render()}
-  if(d==='reset'){const pid=S.pid||'sally';delete PS[pid];S=sample(pid);ui.aconf=null;ui={...ui,month:'2026-11',sel:TODAY,logDate:TODAY,repDate:TODAY,week:0};nav=[{s:'progress'}];toast(pid==='guest'?'Guest account reset.':S.user.name+'\'s sample data restored.');render()}});
+  if(d==='reset'){const pid=S.pid||'sally';delete PS[pid];S=sample(pid);ui.aconf=null;ui={...ui,month:TODAY.slice(0,7),sel:TODAY,logDate:TODAY,repDate:TODAY,week:0};nav=[{s:'progress'}];toast(pid==='guest'?'Guest account reset.':S.user.name+'\'s sample data restored.');render()}});
 
 app.addEventListener('click',e=>{const it=e.target.closest('.wi');if(!it)return;const w=it.parentNode;setSel(w,+it.dataset.i,true)});
 function setSel(w,i,scroll){const n=w.children.length;i=Math.max(0,Math.min(n-1,i));const ci=+w.dataset.col;if(!ui.sheet)return;ui.sheet.sel[ci]=i;

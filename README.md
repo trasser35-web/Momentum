@@ -16,7 +16,7 @@ Open [`prototype/index.html`](prototype/index.html).
 
 - The phone works like the real app: switch tabs, add, edit and delete events, start a focus session, and change goals. Changes last until you reload the page.
 - The side demo panel (jump to any screen, try scenarios, reset sample data) is hidden in this repo's copy, so the page shows just the phone. To bring it back, remove the `hidden` attribute from the `<aside class="rail">` element in `prototype/index.html`. Keep it hidden when syncing a new prototype build into the repo.
-- Sample data is set on Sunday, Nov 22, 2026.
+- Sample data follows the date on your device, so "today" is always your today. Past and upcoming sample events keep the same spacing around it.
 - The page loads the Inter font from Google Fonts and falls back to a system font when offline.
 - Every change since the prototype was built from Wireframe V4 is listed in [`prototype/CHANGELOG.md`](prototype/CHANGELOG.md).
 - Before, after and side-by-side screenshots for each change are in [`prototype/changes/`](prototype/changes/), one numbered folder per change.

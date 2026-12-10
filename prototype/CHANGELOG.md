@@ -360,3 +360,34 @@ Folder: [`41-progress-fits-screen/`](changes/41-progress-fits-screen/)
 - Progress no longer scrolls on the 844 px phone for any account (Sally, Jordan, Maya, Chris) at any pup mood (happy, sad,
   bone). The tightest case, Chris with the bone pup, leaves 3 px to spare.
 Screenshots: before/after Progress for Sally, Chris, and Sally at 5% (bone pup); compare-1 to compare-3.
+
+### 42 · Dec 9, 7:10 PM · "Today" follows the device's date
+Folder: `42-today-follows-device-date/`
+- "Today" is no longer fixed to Sun, Nov 22, 2026. It's the date on the viewer's own device, in their time zone.
+- All sample data moves with it, keeping the same spacing. For example, today's events stay on today, Leadership review is
+  always 3 days ahead, the weekly Team meeting repeats on today's weekday, and the past events and repeat horizon shift by
+  the same number of days. The Events calendar opens on the current month.
+- **Time › Productivity streak:** still Mon–Sun, but today is now in its real spot, days after today are shown dashed, and the
+  hit days before today line up with each account's streak (e.g. Sally on a Wednesday: Mon, Tue, Wed = 3/7).
+- **Reports › Week:** the bar labels follow the real weekdays of the 7 days shown (e.g. T F S S M T W ending on a
+  Wednesday), and a range across two months reads "Nov 30 – Dec 6".
+- Removed "Monday" from Sally's Q4 deck description, and the side rail note now says sample data follows today's date.
+- Tested with device dates of Nov 22 (same as before), Dec 9 and Mar 15, 2027: every screen opens with no errors.
+Screenshots: before/after Events, Progress, Time, Reports week, Event Log with the device date set to Wed, Dec 9;
+compare-1 to compare-5.
+
+### 43 · Dec 9, 7:25 PM · Goals, completion and productivity kept in sync
+Folder: `43-consistent-goals-completion-productivity/`
+- One set of calculations now feeds Progress, Time, Growth and Set Goals, so a change anywhere (saving goals, adding, editing
+  or deleting an event or focus session, switching accounts, the consistency slider) updates every screen.
+- **Productivity goal:** a day counts toward the streak when productive focus reaches the daily focus goal from Set Goals
+  (it used to count at half the goal for today only). The Time screen says so under the streak.
+- **Streak:** Progress ("2-day streak!"), Time (Mon–Sun circles and X/7) and Growth ("Best streak so far") all use the same
+  live streak. Today only adds to it once the goal is met, and doesn't break it before then.
+- **Weekly completion:** now counted from the real events this Mon–Sun week (finished so far ÷ all planned), instead of a
+  fixed "8 of 12". Time shows the target as a small mark on the bar. Growth compares it with the same point last week.
+- **Growth:** this week's Productivity score is the consistency number (same as Progress and the rail slider). Focus time and
+  Completion in "This week vs last week" are live and compare with the same point last week. Distractions stay sample data,
+  since the prototype doesn't log them yet.
+- Note: because only today has detailed sample activity, this week's focus time on Growth is lower than the old fixed 14h 20m.
+Screenshots: before/after Time, Progress, Growth (Sally, device date Wed, Dec 9); compare-1 to compare-3.
