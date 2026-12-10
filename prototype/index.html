@@ -503,7 +503,7 @@ function go(s,p={}){ui.sheet=null;ui.delcat=false;ui.more=null;ui.sw=false;ui.ac
 function back(n=1){ui.sheet=null;ui.delcat=false;ui.more=null;ui.sw=false;ui.aconf=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;for(let i=0;i<n&&nav.length>1;i++)nav.pop();render()}
 function tab(t){ui.sheet=null;ui.delcat=false;ui.more=null;ui.sw=false;ui.aconf=null;ui.ym=null;ui.wcal=false;ui.confirm=null;ui.rep=null;ui.dcal=false;const s=t==='focus'?(S.focus?'focus':'focus-start'):t==='progress'?(isNew()?'progress-empty':'progress'):t==='time'?(isNew()?'time-empty':'time'):t;if(INIT[s])INIT[s]({});nav=[{s}];render()}
 const INIT={
-  'add-event':p=>{ui.orig=null;draft={name:'',cat:'work',date:p.date||ui.sel,start:p.start??900,end:p.end??960,repeat:'none',focus:true,remind:true,desc:'',rem:['10m']}},
+  'add-event':p=>{ui.addT0=Date.now();ui.orig=null;draft={name:'',cat:'work',date:p.date||ui.sel,start:p.start??900,end:p.end??960,repeat:'none',focus:true,remind:true,desc:'',rem:['10m']}},
   'edit-event':p=>{const e=S.events.find(x=>x.id===p.id);draft={...e};ui.orig={...e}},
   'add-event-x':()=>{},
   'edit-entry':p=>{const l=p.id&&S.logs.find(x=>x.id===p.id);draft=l?{...l}:{id:null,date:p.date||ui.logDate,start:p.start??nowMin()-30,end:p.end??nowMin(),name:p.name||'',cat:p.cat||'work',kind:'added',note:p.note||''}},
@@ -524,6 +524,9 @@ const pColor=()=>S.pid&&PERS[S.pid]?PERS[S.pid].color:'#1A66FF';
 const profBtn=()=>S.signedIn&&S.user&&!S.user.guest?'<button class="ib prof ini" style="background:'+pColor()+'" data-a="profile" aria-label="Switch account. Signed in as '+esc(S.user.name)+'">'+esc(initials(S.user.name))+'</button>':'<button class="ib prof" data-a="profile" aria-label="'+(S.signedIn?'Switch account. Using a guest account':'Log in')+'">'+ic.prof+'</button>';
 const hdTab=t=>'<header class="hd"><div class="hdRow"><img class="logo" src="'+IMG.logo+'" alt="Momentum">'+profBtn()+'</div><h1>'+t+'</h1></header>';
 const hdBack=t=>'<header class="hd"><div class="hdRow"><button type="button" class="hdBk" data-a="back" aria-label="Back" hidden>'+ic.back+'<span>Back</span></button><span class="hdBkSp" style="width:44px"></span>'+profBtn()+'</div><h1>'+t+'</h1></header>';
+/* A/B success metric: a new event is saved. Time runs from opening Add Event to saving it. */
+function trackAddDone(){if(!ui.addT0||typeof clarity!=='function')return;const t=(Date.now()-ui.addT0)/1000;ui.addT0=null;
+  clarity('set','time_to_complete',t<10?'0-10s':t<30?'10-30s':t<60?'30-60s':'60s+');clarity('event','completed')}
 /* Version B: floating + for Add Event, only on Progress (home) and Events */
 function fab(){const s=cur().s;return window.AB_VARIANT==='B'&&(s==='progress'||s==='events')?'<button class="fab" data-go="add-event" aria-label="Add event">'+ic.plus+'</button>':''}
 function tabs(){const g=group[cur().s];return fab()+'<nav class="tabs" aria-label="Main">'+[['progress','Progress',ic.tProg],['events','Events',ic.tEvents],['focus','Focus',ic.tFocus],['time','Time',ic.tTime]].map(([k,n,i])=>'<button class="tab'+(g===k?' on':'')+'" data-tab="'+k+'"'+(g===k?' aria-current="page"':'')+'><span>'+i+'</span><span>'+n+'</span></button>').join('')+'</nav>'}
@@ -934,7 +937,7 @@ const A={
   dremind:()=>{readForm();draft.remind=!draft.remind;render()},
   newcat:()=>{if(draft&&group[cur().s]==='events')readForm();if(cur().s==='focus-start')ui.fs.name=document.getElementById('fs-name').value;go('new-category')},
   addev:()=>{readForm();if(!draft.name.trim()){toast('Give the event a name first.');render();return}if(draft.end<=draft.start){toast('End time needs to be after the start.');render();return}
-    const e={...draft,id:nid(),name:draft.name.trim()};if(e.repeat==='none'){S.events.push(e);toast('“'+e.name+'” added to '+sLabel(e.date)+'.')}else{const evs=makeSeries(e,genDates(e.repeat,e.custom,e.date));S.events.push(...evs);toast('“'+e.name+'” added. Repeats '+evs.length+' times through '+monYr(evs[evs.length-1].date)+'.')}ui.sel=e.date;ui.month=e.date.slice(0,7);back()},
+    const e={...draft,id:nid(),name:draft.name.trim()};if(e.repeat==='none'){S.events.push(e);toast('“'+e.name+'” added to '+sLabel(e.date)+'.')}else{const evs=makeSeries(e,genDates(e.repeat,e.custom,e.date));S.events.push(...evs);toast('“'+e.name+'” added. Repeats '+evs.length+' times through '+monYr(evs[evs.length-1].date)+'.')}ui.sel=e.date;ui.month=e.date.slice(0,7);trackAddDone();back()},
   saveev:()=>{readForm();if(draft.end<=draft.start){toast('End time needs to be after the start.');render();return}const o=ui.orig;
     if(repKey(o)!==repKey(draft)){if(o.series){ui.confirm={type:'rep',n:futureOf(o).length};render();return}if(draft.repeat!=='none'){ui.confirm={type:'add',n:genDates(draft.repeat,draft.custom,draft.date).length-1};render();return}const r=applyRepeat();toast('Changes saved.');back();return}
     if(futureOf(o).length){ui.confirm={type:'scope',scope:'one'};render();return}
