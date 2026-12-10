@@ -6,7 +6,7 @@ Momentum is an anti-procrastination app that helps people see where their time g
 
 ## Try the prototypes
 
-Each prototype is a single self-contained web page. Clone or download the repo and open the `index.html` file in any modern browser. There's nothing to install or build.
+Each prototype is a single self-contained web page. Clone or download the repo and open the `index.html` file in any modern browser. There's nothing to install or build. The `index.html` at the repo root sends you straight to the mobile prototype, so the site's home page opens the phone version.
 
 ### Mobile app
 
