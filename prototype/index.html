@@ -13,10 +13,12 @@
 </script>
 <script>
 /* A/B test. Each visitor gets Version A or B at random and keeps it on return (localStorage).
-   Preview either one with ?variant=a or ?variant=b; a preview doesn't change the saved assignment. */
+   Preview either one with ?variant=a or ?variant=b; a preview doesn't change the saved assignment.
+   ?variant=reset forgets this browser's assignment and draws a new one. */
 (function(){
   var KEY="momentum_ab_variant",v=null,preview=false,saved=null;
-  try{var q=new URLSearchParams(location.search).get("variant");if(q&&/^[ab]$/i.test(q)){v=q.toUpperCase();preview=true}}catch(e){}
+  try{var q=new URLSearchParams(location.search).get("variant");if(q&&/^[ab]$/i.test(q)){v=q.toUpperCase();preview=true}
+    else if(q&&/^reset$/i.test(q)){localStorage.removeItem(KEY);history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}
   try{saved=localStorage.getItem(KEY)}catch(e){}
   if(!v){v=(saved==="A"||saved==="B")?saved:(Math.random()<.5?"A":"B");try{localStorage.setItem(KEY,v)}catch(e){}}
   window.AB_VARIANT=v;document.documentElement.setAttribute("data-variant",v);
